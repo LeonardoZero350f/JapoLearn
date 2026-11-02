@@ -199,6 +199,75 @@
     .summary-item .q-title { font-weight: bold; margin-bottom: 4px; }
     .summary-item .user-ans { color: #f87171; }
     .summary-item .correct-ans { color: #4ade80; }
+
+    /* Modo de clasificación de adjetivos */
+    .practice-divider {
+      text-align: center;
+      margin: 24px 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .btn-special { background: rgba(82, 66, 194, .6); }
+    .btn-special:hover { background: rgba(106, 86, 221, .85); }
+    .practice-hint { text-align: center; line-height: 1.5; opacity: .93; margin: 0 0 18px; font-size: .94rem; }
+
+    .adj-word-container { display: flex; align-items: center; justify-content: center; min-height: 110px; margin: 16px 0 20px; }
+    .adj-word {
+      font-size: clamp(1.6rem, 6vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: .045em;
+      background: rgba(255, 255, 255, .95);
+      color: #262164;
+      border: 2px solid #ffcc33;
+      border-radius: 15px;
+      padding: 14px 28px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+    }
+    .adj-word:active { cursor: grabbing; }
+    .adj-word:focus-visible, .adj-drop-zone:focus-visible { outline: 3px solid #ffcc33; outline-offset: 3px; }
+    .adj-drop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+    .adj-drop-zone {
+      background: rgba(255,255,255,.11);
+      border: 2px dashed rgba(255,255,255,.6);
+      border-radius: 16px;
+      padding: 12px 8px;
+      min-height: 190px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      overflow-wrap: anywhere;
+    }
+    .adj-drop-zone.drag-over, .adj-drop-zone:hover {
+      background: rgba(255,255,255,.25);
+      border-color: #ffcc33;
+    }
+    .adj-drop-zone.is-error { border-color: #f87171; }
+    .adj-drop-title { text-align: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 12px; }
+    .adj-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 95px; max-height: 290px; overflow-y: auto; }
+    .adj-chip { color: #1b3261; background: #e5f6ff; padding: 6px 9px; border-radius: 9px; font-size: .95rem; font-weight: 700; }
+    .adjective-ghost { position: fixed; z-index: 10000; pointer-events: none; opacity: .92; background: #fff; color: #242064; font-size: 1.6rem; font-weight: 700; border: 2px solid #ffcc33; border-radius: 13px; padding: 10px 18px; box-shadow: 0 8px 18px #0004; transform: translate(-50%, -50%); white-space: nowrap; }
+    .adj-statline { text-align: center; margin: 6px 0; font-weight: 600; }
+    .adj-summary-group { margin: 18px 0; }
+    .adj-summary-group h3 { font-size: 1.02rem; margin: 0 0 9px; }
+    .adj-summary-list { max-height: 250px; overflow-y: auto; }
+    .adj-summary-entry { background: rgba(0,0,0,.22); padding: 10px; margin-bottom: 7px; border-radius: 9px; border-left: 4px solid #4ade80; }
+    .adj-summary-entry.needs-review { border-left-color: #f87171; }
+    .adj-summary-entry strong { font-size: 1.07rem; }
+    .adj-summary-entry small { display: block; opacity: .92; margin-top: 4px; }
+    .quiz-score { text-align: center; margin-bottom: 15px; font-weight: 700; }
+    @media (max-width: 390px) {
+      .glass-card { padding: 16px; }
+      .adj-drop-grid { gap: 8px; }
+      .adj-drop-zone { padding: 10px 6px; min-height: 160px; }
+      .adj-chip { padding: 5px 7px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
@@ -224,6 +293,11 @@
         <button class="btn-unit" onclick="startQuiz('Capitulo 10')">Unidad 10</button>
         <button class="btn-unit" onclick="startQuiz('Revision N7')">Revision N7</button>
         <button class="btn-unit" onclick="startQuiz('Capitulo 11')">Capitulo 11</button>
+      </div>
+      <h2 class="practice-divider">Prácticas especiales</h2>
+      <div class="unit-grid">
+        <button class="btn-unit btn-special" onclick="startAdjectiveQuiz()">Adjetivos な / い</button>
+        <button class="btn-unit btn-special" onclick="startQuiz('Números')">Números 1–10.000</button>
       </div>
     </div>
 
@@ -251,10 +325,46 @@
       </div>
     </div>
 
+
+    <!-- CLASIFICADOR DE ADJETIVOS: ARRASTRAR CON MOUSE O DEDO, O TOCAR UN CUADRO -->
+    <div id="adjective-view" class="hidden">
+      <div class="header-bar">
+        <button class="btn-top" onclick="showMenu()">Volver</button>
+        <div class="timer" id="adjective-timer">00:00</div>
+      </div>
+      <h2>Clasificar adjetivos</h2>
+      <p class="practice-hint">Arrastrá la palabra al cuadro correcto. En el celular también podés tocar directamente un cuadro. Si te equivocás, probá de nuevo.</p>
+      <div class="progress-text" id="adjective-progress" aria-live="polite">Palabra: 0 / 0</div>
+      <div class="adj-word-container">
+        <button type="button" id="adjective-word" class="adj-word" aria-label="Adjetivo para clasificar">...</button>
+      </div>
+      <div class="adj-drop-grid">
+        <div class="adj-drop-zone" id="adj-na-zone" role="button" tabindex="0" aria-label="Clasificar como adjetivo na">
+          <div class="adj-drop-title">Adj-な</div>
+          <div class="adj-chips" id="adj-na-placed"></div>
+        </div>
+        <div class="adj-drop-zone" id="adj-i-zone" role="button" tabindex="0" aria-label="Clasificar como adjetivo i">
+          <div class="adj-drop-title">Adj-い</div>
+          <div class="adj-chips" id="adj-i-placed"></div>
+        </div>
+      </div>
+      <div id="adjective-feedback" class="feedback" aria-live="polite" style="margin-top:18px"></div>
+    </div>
+
+    <!-- RESULTADOS DEL CLASIFICADOR -->
+    <div id="adjective-results-view" class="hidden">
+      <h2>¡Clasificación completada!</h2>
+      <p class="quiz-score" id="adjective-result-score"></p>
+      <p style="text-align:center; margin-bottom:15px" id="adjective-result-time"></p>
+      <div id="adjective-result-groups"></div>
+      <button class="btn-primary" onclick="showMenu()">Volver al menú principal</button>
+    </div>
+
     <!-- VISTA DE RESULTADOS -->
     <div id="results-view" class="hidden">
       <h2>¡Quiz Completado!</h2>
-      <p style="text-align: center; margin-bottom: 15px;" id="final-time">Tiempo total: 00:00</p>
+      <p style="text-align: center; margin-bottom: 8px;" id="final-time">Tiempo total: 00:00</p>
+      <p class="quiz-score" id="quiz-score"></p>
       
       <div id="error-section">
         <h3 style="margin-bottom: 10px;">Repaso de errores:</h3>
@@ -1208,6 +1318,71 @@
 ],
     };
 
+    // Adjetivos: se leen desde los capítulos existentes, sin repetir vocabulario.
+    // Para agregar nuevos, escribí en cualquier capítulo: { q: "Adj-na ...", a: "..." }
+    // o { q: "Adj-i ...", a: "..." }.
+    function getAdjectives() {
+      const unique = new Map();
+      Object.values(quizData).flat().forEach(item => {
+        const match = item.q.match(/^Adj-(na|i)\s+(.+)$/i);
+        if (!match) return;
+        const type = match[1].toLowerCase();
+        const meaning = match[2].trim();
+        // Algunas respuestas originales contienen dos variantes, p. ej. いい // よい.
+        item.a.split(/\s*\/\/?\s*/).map(word => word.trim()).filter(Boolean).forEach(word => {
+          const key = word + '|' + type;
+          if (!unique.has(key)) unique.set(key, { word, type, meaning });
+        });
+      });
+      return [...unique.values()];
+    }
+
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    // Lecturas estándar de 1 a 10.000. Se contemplan las irregularidades
+    // 300/600/800 y 3000/8000, además del caso especial de 10.000.
+    function numberToHiragana(number) {
+      if (!Number.isInteger(number) || number < 1 || number > 10000) {
+        throw new RangeError('El número debe estar entre 1 y 10000');
+      }
+      if (number === 10000) return 'いちまん';
+      const ones = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+      const thousands = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
+      const hundreds = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'];
+      const t = Math.floor(number / 1000);
+      const h = Math.floor(number % 1000 / 100);
+      const d = Math.floor(number % 100 / 10);
+      const u = number % 10;
+      return thousands[t] + hundreds[h] + (d ? (d === 1 ? '' : ones[d]) + 'じゅう' : '') + ones[u];
+    }
+
+    let lastNumberBatch = [];
+    function generateNumberQuestions() {
+      // No se repite ninguno dentro de la sesión ni de la sesión anterior.
+      const previous = new Set(lastNumberBatch);
+      const chosen = new Set();
+      while (chosen.size < 50) {
+        const n = 1 + Math.floor(Math.random() * 10000);
+        if (!previous.has(n)) chosen.add(n);
+      }
+      lastNumberBatch = [...chosen];
+      return lastNumberBatch.map(number => ({ q: String(number), a: numberToHiragana(number) }));
+    }
+
+    let currentMode = 'chapters';
+    let adjectiveDeck = [];
+    let adjectivePlaced = [];
+    let adjectiveIndex = 0;
+    let adjectiveMistakes = new Map();
+    let adjectiveDrag = null;
+    let adjectiveDuration = '00:00';
+
     // VARIABLES DE ESTADO
     let currentQuestions = [];
     let currentIndex = 0;
@@ -1220,6 +1395,19 @@
     const menuView = document.getElementById('menu-view');
     const quizView = document.getElementById('quiz-view');
     const resultsView = document.getElementById('results-view');
+    const adjectiveView = document.getElementById('adjective-view');
+    const adjectiveResultsView = document.getElementById('adjective-results-view');
+    const adjectiveWord = document.getElementById('adjective-word');
+    const adjectiveFeedback = document.getElementById('adjective-feedback');
+    const adjectiveProgress = document.getElementById('adjective-progress');
+    const adjectiveZones = {
+      na: document.getElementById('adj-na-zone'),
+      i: document.getElementById('adj-i-zone')
+    };
+    const adjectiveChipLists = {
+      na: document.getElementById('adj-na-placed'),
+      i: document.getElementById('adj-i-placed')
+    };
 
     // ELEMENTOS DEL DOM
     const chapterTitle = document.getElementById('chapter-title');
@@ -1241,31 +1429,41 @@
 
     function showMenu() {
       clearInterval(timerInterval);
+      cleanAdjectiveDrag();
+      currentMode = 'chapters';
       menuView.classList.remove('hidden');
       quizView.classList.add('hidden');
       resultsView.classList.add('hidden');
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
+    }
+
+    function playBackgroundMusic() {
+      const music = document.getElementById('bg-music');
+      music.volume = 0.0005;
+      music.play().catch(() => {});
     }
 
     function startQuiz(chapter) {
-      const music = document.getElementById('bg-music');
-  music.volume = 0.0005; 
-  music.play().catch(() => {});
-
-      const data = quizData[chapter];
+      playBackgroundMusic();
+      const data = chapter === 'Números' ? generateNumberQuestions() : quizData[chapter];
       if (!data || data.length === 0) {
         alert("Aún no se han añadido preguntas para este capítulo.");
         return;
       }
 
       // Mezclar preguntas aleatoriamente (Shuffle)
-      currentQuestions = [...data].sort(() => Math.random() - 0.5);
+      currentQuestions = chapter === 'Números' ? data : shuffle([...data]);
+      currentMode = chapter === 'Números' ? 'numbers' : 'chapters';
       currentIndex = 0;
       errors = [];
       isAnswerChecked = false;
 
-      chapterTitle.textContent = chapter;
-      
+      chapterTitle.textContent = chapter === 'Números' ? 'Números · 1 a 10.000' : chapter;
+
       menuView.classList.add('hidden');
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
       resultsView.classList.add('hidden');
       quizView.classList.remove('hidden');
 
@@ -1277,11 +1475,13 @@
       clearInterval(timerInterval);
       secondsElapsed = 0;
       timerDisplay.textContent = "00:00";
+      document.getElementById('adjective-timer').textContent = "00:00";
       timerInterval = setInterval(() => {
         secondsElapsed++;
         const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
         const secs = String(secondsElapsed % 60).padStart(2, '0');
         timerDisplay.textContent = `${mins}:${secs}`;
+        document.getElementById('adjective-timer').textContent = timerDisplay.textContent;
       }, 1000);
     }
 
@@ -1306,7 +1506,8 @@
     }
 
     function checkAnswer() {
-      const userAns = answerInput.value.trim().toLowerCase();
+      const rawAnswer = answerInput.value.trim();
+      const userAns = (currentMode === 'numbers' ? rawAnswer.replace(/[\s\u3000]+/g, '') : rawAnswer).toLowerCase();
       if (!userAns) return;
 
       const currentQ = currentQuestions[currentIndex];
@@ -1347,6 +1548,7 @@
       resultsView.classList.remove('hidden');
 
       finalTime.textContent = `Tiempo total: ${timerDisplay.textContent}`;
+      document.getElementById('quiz-score').textContent = `Aciertos: ${currentQuestions.length - errors.length} / ${currentQuestions.length}`;
       errorList.innerHTML = '';
 
       if (errors.length === 0) {
@@ -1355,14 +1557,195 @@
         errors.forEach(err => {
           const item = document.createElement('div');
           item.className = 'summary-item';
-          item.innerHTML = `
-            <div class="q-title">Pregunta: ${err.question}</div>
-            <div class="user-ans">Tu respuesta: ${err.userAnswer}</div>
-            <div class="correct-ans">Respuesta correcta: ${err.correctAnswer}</div>
-          `;
+          const question = document.createElement('div');
+          question.className = 'q-title';
+          question.textContent = `Pregunta: ${err.question}`;
+          const userAnswer = document.createElement('div');
+          userAnswer.className = 'user-ans';
+          userAnswer.textContent = `Tu respuesta: ${err.userAnswer}`;
+          const correct = document.createElement('div');
+          correct.className = 'correct-ans';
+          correct.textContent = `Respuesta correcta: ${err.correctAnswer}`;
+          item.append(question, userAnswer, correct);
           errorList.appendChild(item);
         });
       }
+    }
+
+    // === MODO ADJETIVOS ===
+    function startAdjectiveQuiz() {
+      const adjectives = getAdjectives();
+      if (!adjectives.length) {
+        alert('No se encontraron adjetivos en los capítulos.');
+        return;
+      }
+      playBackgroundMusic();
+      cleanAdjectiveDrag();
+      currentMode = 'adjectives';
+      adjectiveDeck = shuffle(adjectives);
+      adjectivePlaced = [];
+      adjectiveIndex = 0;
+      adjectiveMistakes = new Map();
+      Object.values(adjectiveChipLists).forEach(list => list.replaceChildren());
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('is-error'));
+      menuView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      resultsView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
+      adjectiveView.classList.remove('hidden');
+      startTimer();
+      showAdjective();
+    }
+
+    function showAdjective() {
+      const current = adjectiveDeck[adjectiveIndex];
+      if (!current) return finishAdjectiveQuiz();
+      adjectiveWord.textContent = current.word;
+      adjectiveWord.setAttribute('aria-label', `Clasificá ${current.word}`);
+      adjectiveProgress.textContent = `Palabra: ${adjectiveIndex + 1} / ${adjectiveDeck.length}`;
+      adjectiveFeedback.textContent = '';
+      adjectiveFeedback.className = 'feedback';
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('is-error', 'drag-over'));
+    }
+
+    function placeAdjective(type) {
+      if (currentMode !== 'adjectives' || adjectiveIndex >= adjectiveDeck.length) return;
+      const current = adjectiveDeck[adjectiveIndex];
+      if (current.type !== type) {
+        const failures = adjectiveMistakes.get(current.word) || [];
+        failures.push(type);
+        adjectiveMistakes.set(current.word, failures);
+        adjectiveFeedback.textContent = 'Incorrecto. Probá en el otro cuadro.';
+        adjectiveFeedback.className = 'feedback incorrect';
+        adjectiveZones[type].classList.add('is-error');
+        return;
+      }
+      const chip = document.createElement('span');
+      chip.className = 'adj-chip';
+      chip.textContent = current.word;
+      chip.title = current.meaning;
+      adjectiveChipLists[type].appendChild(chip);
+      adjectivePlaced.push(current);
+      adjectiveIndex++;
+      adjectiveFeedback.textContent = '';
+      if (adjectiveIndex === adjectiveDeck.length) {
+        finishAdjectiveQuiz();
+      } else {
+        showAdjective();
+      }
+    }
+
+    // Las cajas también se pueden tocar o activar con Enter/Espacio.
+    Object.entries(adjectiveZones).forEach(([type, zone]) => {
+      zone.addEventListener('click', () => placeAdjective(type));
+      zone.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          placeAdjective(type);
+        }
+      });
+    });
+
+    // Pointer Events funciona con mouse, pantallas táctiles y lápiz.
+    // Capturamos el puntero para que arrastrar funcione también en PWA móviles.
+    function zoneAt(x, y) {
+      for (const [type, zone] of Object.entries(adjectiveZones)) {
+        const rect = zone.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return type;
+      }
+      return null;
+    }
+
+    function cleanAdjectiveDrag() {
+      if (adjectiveDrag && adjectiveDrag.ghost) adjectiveDrag.ghost.remove();
+      adjectiveDrag = null;
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('drag-over'));
+    }
+
+    adjectiveWord.addEventListener('pointerdown', event => {
+      if (currentMode !== 'adjectives' || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      cleanAdjectiveDrag();
+      adjectiveDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, ghost: null };
+      adjectiveWord.setPointerCapture(event.pointerId);
+    });
+
+    adjectiveWord.addEventListener('pointermove', event => {
+      const drag = adjectiveDrag;
+      if (!drag || drag.id !== event.pointerId) return;
+      if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= 7) {
+        drag.moved = true;
+        drag.ghost = document.createElement('div');
+        drag.ghost.className = 'adjective-ghost';
+        drag.ghost.textContent = adjectiveWord.textContent;
+        document.body.appendChild(drag.ghost);
+      }
+      if (drag.moved) {
+        event.preventDefault();
+        drag.ghost.style.left = event.clientX + 'px';
+        drag.ghost.style.top = event.clientY + 'px';
+        const hit = zoneAt(event.clientX, event.clientY);
+        Object.entries(adjectiveZones).forEach(([type, zone]) => zone.classList.toggle('drag-over', hit === type));
+      }
+    });
+
+    adjectiveWord.addEventListener('pointerup', event => {
+      if (!adjectiveDrag || adjectiveDrag.id !== event.pointerId) return;
+      const wasMoved = adjectiveDrag.moved;
+      const targetType = wasMoved ? zoneAt(event.clientX, event.clientY) : null;
+      cleanAdjectiveDrag();
+      if (targetType) placeAdjective(targetType);
+    });
+    adjectiveWord.addEventListener('pointercancel', cleanAdjectiveDrag);
+
+    function finishAdjectiveQuiz() {
+      clearInterval(timerInterval);
+      cleanAdjectiveDrag();
+      adjectiveDuration = document.getElementById('adjective-timer').textContent;
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.remove('hidden');
+      const firstTry = adjectivePlaced.filter(item => !adjectiveMistakes.has(item.word));
+      const corrected = adjectivePlaced.filter(item => adjectiveMistakes.has(item.word));
+      document.getElementById('adjective-result-score').textContent =
+        `Bien al primer intento: ${firstTry.length} / ${adjectivePlaced.length} · Corregidos: ${corrected.length}`;
+      document.getElementById('adjective-result-time').textContent = `Tiempo total: ${adjectiveDuration}`;
+      const groups = document.getElementById('adjective-result-groups');
+      groups.replaceChildren();
+      const summaries = [
+        { title: `Correctos al primer intento (${firstTry.length})`, items: firstTry, mistakes: false },
+        { title: `Con intentos incorrectos (${corrected.length})`, items: corrected, mistakes: true }
+      ];
+      summaries.forEach(group => {
+        const section = document.createElement('section');
+        section.className = 'adj-summary-group';
+        const header = document.createElement('h3');
+        header.textContent = group.title;
+        section.appendChild(header);
+        const list = document.createElement('div');
+        list.className = 'adj-summary-list';
+        if (!group.items.length) {
+          const message = document.createElement('p');
+          message.textContent = group.mistakes ? 'No hubo intentos incorrectos.' : 'No hay palabras en este grupo.';
+          list.appendChild(message);
+        }
+        group.items.forEach(item => {
+          const entry = document.createElement('div');
+          entry.className = 'adj-summary-entry' + (group.mistakes ? ' needs-review' : '');
+          const word = document.createElement('strong');
+          word.textContent = `${item.word} · Adj-${item.type === 'na' ? 'な' : 'い'}`;
+          const meaning = document.createElement('small');
+          meaning.textContent = item.meaning;
+          entry.append(word, meaning);
+          if (group.mistakes) {
+            const info = document.createElement('small');
+            const misses = adjectiveMistakes.get(item.word) || [];
+            info.textContent = `Intentos incorrectos: ${misses.length} (${misses.map(type => `Adj-${type === 'na' ? 'な' : 'い'}`).join(', ')})`;
+            entry.appendChild(info);
+          }
+          list.appendChild(entry);
+        });
+        section.appendChild(list);
+        groups.appendChild(section);
+      });
     }
   </script>
 
