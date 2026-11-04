@@ -1,9 +1,11 @@
 // Al cambiar el nombre de la caché, la PWA recibe la nueva versión.
-const CACHE_NAME = 'japolearn-v2-adjetivos-numeros-20261101';
+const CACHE_NAME = 'japolearn-v4-lecturas-compras-20261104';
 
 const APP_FILES = [
   './',
   './index.html',
+  './n7_practice_bank.js',
+  './n7_practice.js',
   './manifest.webmanifest',
   './images/Logo.png',
   './images/1086429.jpg',

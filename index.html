@@ -268,6 +268,45 @@
       .adj-drop-zone { padding: 10px 6px; min-height: 160px; }
       .adj-chip { padding: 5px 7px; font-size: .88rem; }
     }
+
+    /* Actividades de Vocabulario y Gramática N7 */
+    .n7-section-desc { opacity:.9; text-align:center; margin:-6px 0 20px; line-height:1.5; }
+    .n7-activity-buttons { display:grid; grid-template-columns:1fr; gap:11px; }
+    .n7-activity-buttons .btn-unit { text-align:left; }
+    .n7-activity-buttons .btn-unit small { display:block; font-size:.82rem; opacity:.8; margin-top:4px; }
+    .n7-story { white-space:pre-line; font-size:1.08rem; line-height:1.9; background:#14105f88; border-radius:12px; padding:16px; margin:12px 0; overflow-wrap:anywhere; }
+    .n7-story:empty { display:none; }
+    .n7-price-heading {text-align:center;font-size:.95rem;margin:0 0 10px;}
+    .n7-price-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px;}
+    .n7-price-card {background:#fff2;border:1px solid #fff3;border-radius:10px;padding:9px 5px;text-align:center;min-width:0;overflow-wrap:anywhere;}
+    .n7-price-card strong,.n7-price-card small {display:block;line-height:1.5;}
+    .n7-price-card strong {font-size:.96rem;}
+    .n7-price-card small {opacity:.94;font-size:.85rem;}
+    .n7-reading-text {white-space:pre-line;line-height:1.9;}
+    .n7-question { background:rgba(255,255,255,.13); padding:16px 11px; border-radius:14px; text-align:center; margin:12px 0 15px; line-height:2; font-size:1.1rem; overflow-wrap:anywhere; }
+    .n7-question .n7-sentence { line-height:2.3; }
+    .n7-question .n7-dialogue-a { margin-bottom:8px; text-align:left; padding:0 6px; }
+    .n7-task { font-size:1.22rem; line-height:1.6; }
+    .n7-slot { vertical-align:middle; border:2px dashed #ffcc33; border-radius:10px; color:#fff; background:#ffffff24; min-width:112px; min-height:45px; font-size:.96rem; padding:7px 11px; margin:0 4px; cursor:pointer; max-width:100%; overflow-wrap:anywhere; }
+    .n7-slot.over, .n7-slot.chosen { background:#ffffff55; }
+    .n7-slot.incorrect { border-color:#f87171; }
+    .n7-slot.correct { border-color:#4ade80; background:#134832; color:#d9ffed; cursor:default; }
+    .n7-option-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:12px 0 15px; }
+    .n7-answer { font-size:1.05rem; border:2px solid #fff5; color:#fff; border-radius:12px; background:#ffffff28; padding:14px 8px; min-height:55px; overflow-wrap:anywhere; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+    .n7-answer:hover,.n7-answer.selected { border-color:#ffcc33; background:#ffffff44; }
+    .n7-answer.right { border-color:#4ade80; background:#185f40; }
+    .n7-answer:disabled { cursor:default; opacity:.72; }
+    .n7-ghost { position:fixed; z-index:9999; pointer-events:none; transform:translate(-50%,-50%); background:#fff; color:#262164; border:2px solid #ffcc33; border-radius:12px; font-weight:700; padding:10px 14px; box-shadow:0 6px 15px #0008; max-width:200px; overflow-wrap:anywhere; }
+    .n7-hint { color:#fdf3ca; background:#ffffff16; padding:10px; border-radius:9px; margin:10px 0; line-height:1.5; font-size:.92rem; }
+    .n7-instruction { text-align:center; font-size:.9rem; opacity:.9; line-height:1.4; margin:5px 0 12px; }
+    .n7-result-group { margin:22px 0; }
+    .n7-result-group h3 { font-size:1.04rem; margin-bottom:8px; }
+    .n7-result-entry { background:#05003766; border-left:4px solid #4ade80; border-radius:9px; padding:11px; margin:8px 0; overflow-wrap:anywhere; white-space:pre-line; }
+    .n7-result-entry.needs-review { border-left-color:#f87171; }
+    .n7-result-entry small { display:block; margin-top:5px; opacity:.9; }
+    .n7-result-scroll { max-height:55vh; overflow:auto; }
+    .n7-muted { opacity:.85; font-size:.94rem; }
+    @media(max-width:410px) { .n7-price-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .n7-option-grid {gap:8px;} .n7-answer {font-size:.96rem; padding:10px 5px;} .n7-question {padding:12px 8px;} }
   </style>
 </head>
 <body>
@@ -298,7 +337,57 @@
       <div class="unit-grid">
         <button class="btn-unit btn-special" onclick="startAdjectiveQuiz()">Adjetivos な / い</button>
         <button class="btn-unit btn-special" onclick="startQuiz('Números')">Números 1–10.000</button>
+        <button class="btn-unit btn-special" onclick="openN7Menu('vocab')">Práctica de Vocabulario N7</button>
+        <button class="btn-unit btn-special" onclick="openN7Menu('grammar')">Práctica Gramática N7</button>
       </div>
+    </div>
+
+
+    <!-- SUBMENÚS: LAS ACTIVIDADES SE PRACTICAN POR SEPARADO -->
+    <div id="n7-menu-view" class="hidden">
+      <div class="header-bar"><button class="btn-top" onclick="closeN7()">Volver</button></div>
+      <h2 id="n7-menu-title">Práctica N7</h2>
+      <p class="n7-section-desc">Elegí una actividad. Cada vez que entres se seleccionarán preguntas al azar de su banco.</p>
+      <div id="n7-vocab-actions" class="n7-activity-buttons">
+        <button class="btn-unit" onclick="startN7Activity('voc1')">Actividad 1 · Elegir la escritura correcta<small>15 preguntas aleatorias · Sustantivos, verbos y adjetivos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('voc2')">Actividad 2 · Completar oraciones<small>10 preguntas aleatorias · Arrastrar o tocar</small></button>
+      </div>
+      <div id="n7-grammar-actions" class="n7-activity-buttons hidden">
+        <button class="btn-unit" onclick="startN7Activity('gram1')">Actividad 1 · Partículas<small>6 de 100 oraciones</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram2')">Actividad 2 · Formas gramaticales<small>9 de 100 oraciones</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram3')">Actividad 3 · Completar diálogos<small>5 de 100 diálogos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram4')">Actividad 4 · Comprensión de lectura<small>5 de 70 textos y diálogos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram5')">Actividad 5 · Compras y precios<small>5 de 60 problemas</small></button>
+      </div>
+    </div>
+
+    <!-- EJERCICIOS N7 -->
+    <div id="n7-practice-view" class="hidden">
+      <div class="header-bar">
+        <button class="btn-top" onclick="returnN7Menu()">Volver</button>
+        <div class="timer" id="n7-timer">00:00</div>
+      </div>
+      <h2 id="n7-title">Actividad N7</h2>
+      <p id="n7-subtitle" class="n7-section-desc"></p>
+      <div id="n7-progress" class="progress-text">Pregunta 0 de 0</div>
+      <div id="n7-story" class="n7-story"></div>
+      <div id="n7-question" class="n7-question"></div>
+      <button id="n7-slot" class="n7-slot hidden" type="button" aria-label="Espacio para completar la oración">Arrastrá aquí</button>
+      <p id="n7-hint" class="n7-hint hidden"></p>
+      <div id="n7-options" class="n7-option-grid"></div>
+      <p class="n7-instruction" id="n7-instruction"></p>
+      <div id="n7-feedback" class="feedback" aria-live="polite"></div>
+      <button id="n7-next" type="button" class="btn-primary hidden">Siguiente pregunta</button>
+    </div>
+
+    <!-- RESULTADOS DEL MODO N7 -->
+    <div id="n7-results-view" class="hidden">
+      <h2 id="n7-result-title">Resultados</h2>
+      <p id="n7-result-score" class="quiz-score"></p>
+      <p id="n7-result-time" style="text-align:center"></p>
+      <div id="n7-result-list" class="n7-result-scroll"></div>
+      <button class="btn-primary" onclick="returnN7Menu()">Volver a las actividades</button>
+      <button class="btn-top" style="display:block;margin:14px auto 0" onclick="closeN7()">Menú principal</button>
     </div>
 
     <!-- VISTA DEL QUIZ -->
@@ -1430,6 +1519,9 @@
       resultsView.classList.add('hidden');
       adjectiveView.classList.add('hidden');
       adjectiveResultsView.classList.add('hidden');
+      // Ocultar los tres paneles N7 al regresar al menú, incluso desde resultados.
+      ['n7-menu-view', 'n7-practice-view', 'n7-results-view'].forEach(id =>
+        document.getElementById(id).classList.add('hidden'));
     }
 
     function playBackgroundMusic() {
@@ -1742,6 +1834,9 @@
       });
     }
   </script>
+
+  <script src="./n7_practice_bank.js"></script>
+  <script src="./n7_practice.js"></script>
 
   <script>
     if ('serviceWorker' in navigator) {
