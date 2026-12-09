@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz de Japonés</title>
-  <link rel="icon" href="images/Gintoki icono.png" type="image/x-icon">
+  <link rel="icon" href="images/Logo.png" type="image/x-icon">
+  <meta name="theme-color" content="#06003f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Práctica Japonés">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./images/Logo.png">
   <style>
     * {
       box-sizing: border-box;
@@ -192,6 +199,114 @@
     .summary-item .q-title { font-weight: bold; margin-bottom: 4px; }
     .summary-item .user-ans { color: #f87171; }
     .summary-item .correct-ans { color: #4ade80; }
+
+    /* Modo de clasificación de adjetivos */
+    .practice-divider {
+      text-align: center;
+      margin: 24px 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .btn-special { background: rgba(82, 66, 194, .6); }
+    .btn-special:hover { background: rgba(106, 86, 221, .85); }
+    .practice-hint { text-align: center; line-height: 1.5; opacity: .93; margin: 0 0 18px; font-size: .94rem; }
+
+    .adj-word-container { display: flex; align-items: center; justify-content: center; min-height: 110px; margin: 16px 0 20px; }
+    .adj-word {
+      font-size: clamp(1.6rem, 6vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: .045em;
+      background: rgba(255, 255, 255, .95);
+      color: #262164;
+      border: 2px solid #ffcc33;
+      border-radius: 15px;
+      padding: 14px 28px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+    }
+    .adj-word:active { cursor: grabbing; }
+    .adj-word:focus-visible, .adj-drop-zone:focus-visible { outline: 3px solid #ffcc33; outline-offset: 3px; }
+    .adj-drop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+    .adj-drop-zone {
+      background: rgba(255,255,255,.11);
+      border: 2px dashed rgba(255,255,255,.6);
+      border-radius: 16px;
+      padding: 12px 8px;
+      min-height: 190px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      overflow-wrap: anywhere;
+    }
+    .adj-drop-zone.drag-over, .adj-drop-zone:hover {
+      background: rgba(255,255,255,.25);
+      border-color: #ffcc33;
+    }
+    .adj-drop-zone.is-error { border-color: #f87171; }
+    .adj-drop-title { text-align: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 12px; }
+    .adj-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 95px; max-height: 290px; overflow-y: auto; }
+    .adj-chip { color: #1b3261; background: #e5f6ff; padding: 6px 9px; border-radius: 9px; font-size: .95rem; font-weight: 700; }
+    .adjective-ghost { position: fixed; z-index: 10000; pointer-events: none; opacity: .92; background: #fff; color: #242064; font-size: 1.6rem; font-weight: 700; border: 2px solid #ffcc33; border-radius: 13px; padding: 10px 18px; box-shadow: 0 8px 18px #0004; transform: translate(-50%, -50%); white-space: nowrap; }
+    .adj-statline { text-align: center; margin: 6px 0; font-weight: 600; }
+    .adj-summary-group { margin: 18px 0; }
+    .adj-summary-group h3 { font-size: 1.02rem; margin: 0 0 9px; }
+    .adj-summary-list { max-height: 250px; overflow-y: auto; }
+    .adj-summary-entry { background: rgba(0,0,0,.22); padding: 10px; margin-bottom: 7px; border-radius: 9px; border-left: 4px solid #4ade80; }
+    .adj-summary-entry.needs-review { border-left-color: #f87171; }
+    .adj-summary-entry strong { font-size: 1.07rem; }
+    .adj-summary-entry small { display: block; opacity: .92; margin-top: 4px; }
+    .quiz-score { text-align: center; margin-bottom: 15px; font-weight: 700; }
+    @media (max-width: 390px) {
+      .glass-card { padding: 16px; }
+      .adj-drop-grid { gap: 8px; }
+      .adj-drop-zone { padding: 10px 6px; min-height: 160px; }
+      .adj-chip { padding: 5px 7px; font-size: .88rem; }
+    }
+
+    /* Actividades de Vocabulario y Gramática N7 */
+    .n7-section-desc { opacity:.9; text-align:center; margin:-6px 0 20px; line-height:1.5; }
+    .n7-activity-buttons { display:grid; grid-template-columns:1fr; gap:11px; }
+    .n7-activity-buttons .btn-unit { text-align:left; }
+    .n7-activity-buttons .btn-unit small { display:block; font-size:.82rem; opacity:.8; margin-top:4px; }
+    .n7-story { white-space:pre-line; font-size:1.08rem; line-height:1.9; background:#14105f88; border-radius:12px; padding:16px; margin:12px 0; overflow-wrap:anywhere; }
+    .n7-story:empty { display:none; }
+    .n7-price-heading {text-align:center;font-size:.95rem;margin:0 0 10px;}
+    .n7-price-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px;}
+    .n7-price-card {background:#fff2;border:1px solid #fff3;border-radius:10px;padding:9px 5px;text-align:center;min-width:0;overflow-wrap:anywhere;}
+    .n7-price-card strong,.n7-price-card small {display:block;line-height:1.5;}
+    .n7-price-card strong {font-size:.96rem;}
+    .n7-price-card small {opacity:.94;font-size:.85rem;}
+    .n7-reading-text {white-space:pre-line;line-height:1.9;}
+    .n7-question { background:rgba(255,255,255,.13); padding:16px 11px; border-radius:14px; text-align:center; margin:12px 0 15px; line-height:2; font-size:1.1rem; overflow-wrap:anywhere; }
+    .n7-question .n7-sentence { line-height:2.3; }
+    .n7-question .n7-dialogue-a { margin-bottom:8px; text-align:left; padding:0 6px; }
+    .n7-task { font-size:1.22rem; line-height:1.6; }
+    .n7-slot { vertical-align:middle; border:2px dashed #ffcc33; border-radius:10px; color:#fff; background:#ffffff24; min-width:112px; min-height:45px; font-size:.96rem; padding:7px 11px; margin:0 4px; cursor:pointer; max-width:100%; overflow-wrap:anywhere; }
+    .n7-slot.over, .n7-slot.chosen { background:#ffffff55; }
+    .n7-slot.incorrect { border-color:#f87171; }
+    .n7-slot.correct { border-color:#4ade80; background:#134832; color:#d9ffed; cursor:default; }
+    .n7-option-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:12px 0 15px; }
+    .n7-answer { font-size:1.05rem; border:2px solid #fff5; color:#fff; border-radius:12px; background:#ffffff28; padding:14px 8px; min-height:55px; overflow-wrap:anywhere; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+    .n7-answer:hover,.n7-answer.selected { border-color:#ffcc33; background:#ffffff44; }
+    .n7-answer.right { border-color:#4ade80; background:#185f40; }
+    .n7-answer:disabled { cursor:default; opacity:.72; }
+    .n7-ghost { position:fixed; z-index:9999; pointer-events:none; transform:translate(-50%,-50%); background:#fff; color:#262164; border:2px solid #ffcc33; border-radius:12px; font-weight:700; padding:10px 14px; box-shadow:0 6px 15px #0008; max-width:200px; overflow-wrap:anywhere; }
+    .n7-hint { color:#fdf3ca; background:#ffffff16; padding:10px; border-radius:9px; margin:10px 0; line-height:1.5; font-size:.92rem; }
+    .n7-instruction { text-align:center; font-size:.9rem; opacity:.9; line-height:1.4; margin:5px 0 12px; }
+    .n7-result-group { margin:22px 0; }
+    .n7-result-group h3 { font-size:1.04rem; margin-bottom:8px; }
+    .n7-result-entry { background:#05003766; border-left:4px solid #4ade80; border-radius:9px; padding:11px; margin:8px 0; overflow-wrap:anywhere; white-space:pre-line; }
+    .n7-result-entry.needs-review { border-left-color:#f87171; }
+    .n7-result-entry small { display:block; margin-top:5px; opacity:.9; }
+    .n7-result-scroll { max-height:55vh; overflow:auto; }
+    .n7-muted { opacity:.85; font-size:.94rem; }
+    @media(max-width:410px) { .n7-price-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .n7-option-grid {gap:8px;} .n7-answer {font-size:.96rem; padding:10px 5px;} .n7-question {padding:12px 8px;} }
   </style>
 </head>
 <body>
@@ -215,7 +330,64 @@
         <button class="btn-unit" onclick="startQuiz('Capitulo 8')">Unidad 8</button>
         <button class="btn-unit" onclick="startQuiz('Capitulo 9')">Unidad 9</button>
         <button class="btn-unit" onclick="startQuiz('Capitulo 10')">Unidad 10</button>
+        <button class="btn-unit" onclick="startQuiz('Revision N7')">Revision N7</button>
+        <button class="btn-unit" onclick="startQuiz('Capitulo 11')">Capitulo 11</button>
       </div>
+      <h2 class="practice-divider">Prácticas especiales</h2>
+      <div class="unit-grid">
+        <button class="btn-unit btn-special" onclick="startAdjectiveQuiz()">Adjetivos な / い</button>
+        <button class="btn-unit btn-special" onclick="startQuiz('Números')">Números 1–10.000</button>
+        <button class="btn-unit btn-special" onclick="openN7Menu('vocab')">Práctica de Vocabulario N7</button>
+        <button class="btn-unit btn-special" onclick="openN7Menu('grammar')">Práctica Gramática N7</button>
+      </div>
+    </div>
+
+
+    <!-- SUBMENÚS: LAS ACTIVIDADES SE PRACTICAN POR SEPARADO -->
+    <div id="n7-menu-view" class="hidden">
+      <div class="header-bar"><button class="btn-top" onclick="closeN7()">Volver</button></div>
+      <h2 id="n7-menu-title">Práctica N7</h2>
+      <p class="n7-section-desc">Elegí una actividad. Cada vez que entres se seleccionarán preguntas al azar de su banco.</p>
+      <div id="n7-vocab-actions" class="n7-activity-buttons">
+        <button class="btn-unit" onclick="startN7Activity('voc1')">Actividad 1 · Elegir la escritura correcta<small>15 preguntas aleatorias · Sustantivos, verbos y adjetivos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('voc2')">Actividad 2 · Completar oraciones<small>10 preguntas aleatorias · Arrastrar o tocar</small></button>
+      </div>
+      <div id="n7-grammar-actions" class="n7-activity-buttons hidden">
+        <button class="btn-unit" onclick="startN7Activity('gram1')">Actividad 1 · Partículas<small>6 de 100 oraciones</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram2')">Actividad 2 · Formas gramaticales<small>9 de 100 oraciones</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram3')">Actividad 3 · Completar diálogos<small>5 de 100 diálogos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram4')">Actividad 4 · Comprensión de lectura<small>5 de 70 textos y diálogos</small></button>
+        <button class="btn-unit" onclick="startN7Activity('gram5')">Actividad 5 · Compras y precios<small>5 de 60 problemas</small></button>
+      </div>
+    </div>
+
+    <!-- EJERCICIOS N7 -->
+    <div id="n7-practice-view" class="hidden">
+      <div class="header-bar">
+        <button class="btn-top" onclick="returnN7Menu()">Volver</button>
+        <div class="timer" id="n7-timer">00:00</div>
+      </div>
+      <h2 id="n7-title">Actividad N7</h2>
+      <p id="n7-subtitle" class="n7-section-desc"></p>
+      <div id="n7-progress" class="progress-text">Pregunta 0 de 0</div>
+      <div id="n7-story" class="n7-story"></div>
+      <div id="n7-question" class="n7-question"></div>
+      <button id="n7-slot" class="n7-slot hidden" type="button" aria-label="Espacio para completar la oración">Arrastrá aquí</button>
+      <p id="n7-hint" class="n7-hint hidden"></p>
+      <div id="n7-options" class="n7-option-grid"></div>
+      <p class="n7-instruction" id="n7-instruction"></p>
+      <div id="n7-feedback" class="feedback" aria-live="polite"></div>
+      <button id="n7-next" type="button" class="btn-primary hidden">Siguiente pregunta</button>
+    </div>
+
+    <!-- RESULTADOS DEL MODO N7 -->
+    <div id="n7-results-view" class="hidden">
+      <h2 id="n7-result-title">Resultados</h2>
+      <p id="n7-result-score" class="quiz-score"></p>
+      <p id="n7-result-time" style="text-align:center"></p>
+      <div id="n7-result-list" class="n7-result-scroll"></div>
+      <button class="btn-primary" onclick="returnN7Menu()">Volver a las actividades</button>
+      <button class="btn-top" style="display:block;margin:14px auto 0" onclick="closeN7()">Menú principal</button>
     </div>
 
     <!-- VISTA DEL QUIZ -->
@@ -242,10 +414,46 @@
       </div>
     </div>
 
+
+    <!-- CLASIFICADOR DE ADJETIVOS: ARRASTRAR CON MOUSE O DEDO, O TOCAR UN CUADRO -->
+    <div id="adjective-view" class="hidden">
+      <div class="header-bar">
+        <button class="btn-top" onclick="showMenu()">Volver</button>
+        <div class="timer" id="adjective-timer">00:00</div>
+      </div>
+      <h2>Clasificar adjetivos</h2>
+      <p class="practice-hint">Arrastrá la palabra al cuadro correcto. En el celular también podés tocar directamente un cuadro. Si te equivocás, probá de nuevo.</p>
+      <div class="progress-text" id="adjective-progress" aria-live="polite">Palabra: 0 / 0</div>
+      <div class="adj-word-container">
+        <button type="button" id="adjective-word" class="adj-word" aria-label="Adjetivo para clasificar">...</button>
+      </div>
+      <div class="adj-drop-grid">
+        <div class="adj-drop-zone" id="adj-na-zone" role="button" tabindex="0" aria-label="Clasificar como adjetivo na">
+          <div class="adj-drop-title">Adj-な</div>
+          <div class="adj-chips" id="adj-na-placed"></div>
+        </div>
+        <div class="adj-drop-zone" id="adj-i-zone" role="button" tabindex="0" aria-label="Clasificar como adjetivo i">
+          <div class="adj-drop-title">Adj-い</div>
+          <div class="adj-chips" id="adj-i-placed"></div>
+        </div>
+      </div>
+      <div id="adjective-feedback" class="feedback" aria-live="polite" style="margin-top:18px"></div>
+    </div>
+
+    <!-- RESULTADOS DEL CLASIFICADOR -->
+    <div id="adjective-results-view" class="hidden">
+      <h2>¡Clasificación completada!</h2>
+      <p class="quiz-score" id="adjective-result-score"></p>
+      <p style="text-align:center; margin-bottom:15px" id="adjective-result-time"></p>
+      <div id="adjective-result-groups"></div>
+      <button class="btn-primary" onclick="showMenu()">Volver al menú principal</button>
+    </div>
+
     <!-- VISTA DE RESULTADOS -->
     <div id="results-view" class="hidden">
       <h2>¡Quiz Completado!</h2>
-      <p style="text-align: center; margin-bottom: 15px;" id="final-time">Tiempo total: 00:00</p>
+      <p style="text-align: center; margin-bottom: 8px;" id="final-time">Tiempo total: 00:00</p>
+      <p class="quiz-score" id="quiz-score"></p>
       
       <div id="error-section">
         <h3 style="margin-bottom: 10px;">Repaso de errores:</h3>
@@ -329,7 +537,17 @@
         { q: "¿Cuántos Años? (Formal)", a: "おいくつ" },
         { q: "¿Cuántos años? (Informal)", a: "なんさい" },
         { q: "Si", a: "はい" },
-        { q: "No", a: "いいえ" }
+        { q: "No", a: "いいえ" },
+        { q: "Estados Unidos", a: "アメリカ" },
+        { q: "Reino Unido", a: "イギリス" },
+        { q: "India", a: "インド" },
+        { q: "Indonesia", a: "インドネシア" },
+        { q: "Corea del Sur", a: "かんこく" },
+        { q: "Tailandia", a: "タイ" },
+        { q: "China", a: "ちゅうごく" },
+        { q: "Alemania", a: "ドイツ" },
+        { q: "Japón", a: "にほん" },
+        { q: "Brasil", a: "ブラジル" },
       ],
       "Capitulo 2": [
         { q: "Esto, esta, este (objeto que tengo en la mano)", a: "これ" },
@@ -705,10 +923,608 @@
         { q: "Muchas gracias (al terminar de comer o beber)", a: "ごちそうさま" },
         { q: "España", a: "スペイン" }
       ],
-      "Capitulo 8": [],
-      "Capitulo 9": [],
-      "Capitulo 10": []
+      "Capitulo 8": [
+        { q: "Adj-na Guapo", a: "ハンサム" },
+        { q: "Adj-na Lindo / Linda", a: "きれい" },
+        { q: "Adj-na Silencioso / tranquilo", a: "しずか" },
+        { q: "Adj-na Animado / Concurrido", a: "にぎやか" },
+        { q: "Adj-na Famoso / Celebre", a: "ゆうめい" },
+        { q: "Adj-na Amable / Generoso", a: "しんせつ" },
+        { q: "Adj-na Sano / Animado / Energetico", a: "げんき" },
+        { q: "Adj-na Estar libre de tiempo / Tener tiempo libre", a: "ひま" },
+        { q: "Adj-na Util / Practico / conveniente", a: "べんり" },
+        { q: "Adj-na Bonito / Bello", a: "すてき" },
+        { q: "Adj-i Grande", a: "おおきい" },
+        { q: "Adj-i Pequeño", a: "ちいさい" },
+        { q: "Adj-i Nuevo", a: "あたらしい" },
+        { q: "Adj-i Viejo / Antiguo (No se emplea con para ref a la gente)", a: "ふるい" },
+        { q: "Adj-i Bueno", a: "いい // よい" },
+        { q: "Adj-i Malo", a: "わるい" },
+        { q: "Adj-i Caliente / Caluroso", a: "あつい" },
+        { q: "Adj-i Frio (Clima o temperatura ambiental)", a: "さむい" },
+        { q: "Adj-i Frio (Relativo al tacto)", a: "つめたい" },
+        { q: "Adj-i Dificil", a: "むずかしい" },
+        { q: "Adj-i Facil", a: "やさしい" },
+        { q: "Adj-i Alto / Caro", a: "たかい" },
+        { q: "Adj-i Barato", a: "やすい" },
+        { q: "Adj-i Bajo", a: "ひくい" },
+        { q: "Adj-i Interesante", a: "おもしろい" },
+        { q: "Adj-i Rico / Delicioso", a: "おいしい" },
+        { q: "Adj-i Atareado / Ocupado", a: "いそがしい" },
+        { q: "Adj-i Divertido / Placentero", a: "たのしい" },
+        { q: "Adj-i Blanco (Color adj)", a: "しろい" },
+        { q: "Adj-i Negro (Color adj)", a: "くろい" },
+        { q: "Adj-i Rojo (Color adj)", a: "あかい" },
+        { q: "Adj-i Azul (Color adj)", a: "あおい" },
+        { q: "Arbol / Flor de cerezo", a: "さくら" },
+        { q: "Montaña", a: "やま" },
+        { q: "Ciudad", a: "まち" },
+        { q: "Comida / alimento", a: "たべもの" },
+        { q: "Lugar", a: "ところ" },
+        { q: "Residencia / Dormitoriop para estudiantes o trabajadores", a: "りょう" },
+        { q: "Restaurante", a: "レストラン" },
+        { q: "Vida cotidiana / Vida diaria", a: "せいかつ" },
+        { q: "Trabajo / Profesion", a: "しごと // おしごと" },
+        { q: "¿Como?", a: "どう" },
+        { q: "¿Que clase de “~”?", a: "どんな" },
+        { q: "Muy / Mucho", a: "とても" },
+        { q: "No tan / No muy", a: "あまり" },
+        { q: "Y (Se emplea para conectar oraciones)", a: "そして" },
+        { q: "¿Cómo esta usted?", a: "おげんきですか" },
+        { q: "Bueno.... (Al estar pensando en que contestar)", a: "そうですね" },
+        { q: "¿Le apetece otra taza de “~”?", a: "もういっぱいいかがですか" },
+        { q: "No, Gracias.", a: "いいえ、けっこうです" },
+        { q: "Ya es “~” verdad", a: "もう ですね" },
+        { q: "Es hora de marcharnos.", a: "そろそろしつれいします" },
+        { q: "De nada.", a: "いいえ" },
+        { q: "Vuelva a visitarnos.", a: "またいらっしゃってください" },
+        { q: "Shangai", a: "シャンハイ" },
+        { q: "Templo budista kinkakuji", a: "きんかくじ" },
+        { q: "Nombre de un parquie en Nara", a: "ならこうえん" },
+        { q: "Monte Fuji", a: "ふじさん" },
+        { q: "Los 7 Samurai (Nombre de una pelicula)", a: "しちにんのさむらい" },
+        { q: "Forma negativa adj-na", a: "じゃありません // ではありません" },
+        { q: "Forma negativa adj-i", a: "くない" },
+        { q: "Forma negativa Adj-i Bueno", a: "よくない" }
+      ],
+      "Capitulo 9": [
+        { q: "Verbo Entender / Comprender", a: "わかります" },
+        { q: "Verbo Haber / Tener", a: "あります" },
+        { q: "Adj-na Gustar", a: "すき" },
+        { q: "Adj-na No gustar", a: "きらい" },
+        { q: "Adj-na Ser bueno / Ser habil", a: "じょうず" },
+        { q: "Adj-na No ser bueno / No ser habil", a: "へた" },
+        { q: "Bebida", a: "のみもの" },
+        { q: "Plato (relativo a la comida)", a: "りょうり" },
+        { q: "Verbo cocinar", a: "りょうりをします" },
+        { q: "Deporte", a: "スポーツ" },
+        { q: "Verbo hacer deporte", a: "スポーツをします" },
+        { q: "Beisbol", a: "やきゅう" },
+        { q: "Baile", a: "ダンス" },
+        { q: "Verbo Bailar", a: "ダンスをします" },
+        { q: "Viaje", a: "りょこう" },
+        { q: "Verbo Viajar", a: "りょこうをします" },
+        { q: "Musica", a: "おんがく" },
+        { q: "Cancion", a: "うた" },
+        { q: "Musica Clasica", a: "クラシック" },
+        { q: "Jazz", a: "ジャズ" },
+        { q: "Concierto", a: "コンサート" },
+        { q: "Karaoke", a: "カラオケ" },
+        { q: "Teatro tradicional Japones", a: "かぶき" },
+        { q: "Dibujo / Pintura", a: "え" },
+        { q: "Letra", a: "じ" },
+        { q: "Cambio (pequeña cantidad de dinero en monedas)", a: "こまかいおかね" },
+        { q: "Entrada (Para partidos, conciertos, peliculas, etc)", a: "チケット" },
+        { q: "Tiempo", a: "じかん" },
+        { q: "Algo que hacer", a: "ようじ" },
+        { q: "Compromiso / Cita", a: "やくそく" },
+        { q: "Verbo hacer un compromiso o cita", a: "やくそくをします" },
+        { q: "Trabajo temporal / eventual / medio tiempo", a: "アルバイト" },
+        { q: "Su marido (Marido / Esposo de alguien)", a: "ごしゅじん" },
+        { q: "Mi marido / Mi esposo", a: "おっと" },
+        { q: "Su esposa / Tu esposa", a: "おくさん" },
+        { q: "Mi esposa", a: "つま" },
+        { q: "Niño / Mi hijo o hija", a: "こども" },
+        { q: "Adv Mucho / Bien", a: "よく" },
+        { q: "Adv Mas o menos / Aproximadamente", a: "だいたい" },
+        { q: "Adv Mucho", a: "たくさん" },
+        { q: "Adv Poco / Muy poco", a: "すこし" },
+        { q: "Adv Nada (se emplea con expresiones negativas)", a: "ぜんぜん" },
+        { q: "Adv Temprano / Rapido", a: "はやく" },
+        { q: "Prestame por favor", a: "かしてください" },
+        { q: "Si, Claro", a: "いいですよ" },
+        { q: "Lo siento pero...", a: "ざんねんですが" },
+        { q: "Indica que ha caido en la cuenta de quien esta llamando", a: "ああ" },
+        { q: "¿Me acompaña?", a: "いっしょにいかがですか" },
+        { q: "“~”Es un poco dificil (Eufemismo utilizado para rechazar una invitacion)", a: "はちょっと" },
+        { q: "Asi que no puede", a: "だめですか" },
+        { q: "Por favor, vuelva a invitarme una proxima vez", a: "またこんどおねがいします" }
+      ],
+      "Capitulo 10": [{ q: "Verbo estar / haber (cosas inanimadas)", a: "あります" },
+  { q: "Verbo estar / haber (seres animados)", a: "います" },
+  { q: "Diversos / variados (adjetivo な)", a: "いろいろ" },
+  { q: "Hombre", a: "おとこ" },
+  { q: "Mujer", a: "おんな" },
+  { q: "Niño", a: "おとこのこ" },
+  { q: "Niña", a: "おんなのこ" },
+  { q: "Perro", a: "いぬ" },
+  { q: "Gato", a: "ねこ" },
+  { q: "Panda", a: "パンダ" },
+  { q: "Elefante", a: "ぞう" },
+  { q: "Árbol / madera", a: "き" },
+  { q: "Cosa / objeto", a: "もの" },
+  { q: "Pila / batería", a: "でんち" },
+  { q: "Caja", a: "はこ" },
+  { q: "Interruptor", a: "スイッチ" },
+  { q: "Heladera", a: "れいぞうこ" },
+  { q: "Mesa", a: "テーブル" },
+  { q: "Cama", a: "ベッド" },
+  { q: "Estante", a: "たな" },
+  { q: "Puerta", a: "ドア" },
+  { q: "Ventana", a: "まど" },
+  { q: "Buzón de correo", a: "ポスト" },
+  { q: "Edificio", a: "ビル" },
+  { q: "Cajero automático", a: "エーティーエム" },
+  { q: "Tienda de conveniencia", a: "コンビニ" },
+  { q: "Parque", a: "こうえん" },
+  { q: "Tienda (sufijo)", a: "や" },
+  { q: "Parada de transporte / lugar de embarque", a: "のりば" },
+  { q: "Prefectura", a: "けん" },
+  { q: "Jardín", a: "にわ" },
+  { q: "Arriba", a: "うえ" },
+  { q: "Abajo", a: "した" },
+  { q: "Delante", a: "まえ" },
+  { q: "Atrás", a: "うしろ" },
+  { q: "Derecha", a: "みぎ" },
+  { q: "Izquierda", a: "ひだり" },
+  { q: "Dentro / adentro", a: "なか" },
+  { q: "Afuera / fuera", a: "そと" },
+  { q: "Al lado / vecino", a: "となり" },
+  { q: "Cerca", a: "ちかく" },
+  { q: "Entre / en medio", a: "あいだ" },
+  { q: "Disculpe / gracias (expresión)", a: "どうもすみません" },
+  { q: "Nampla (salsa de pescado del sudeste asiático)", a: "ナンプラー" },
+  { q: "Sección", a: "コーナー" },
+  { q: "Abajo del todo / el más bajo", a: "いちばんした" },
+  { q: "Disneylandia de Tokio", a: "とうきょうディズニーランド" },
+  { q: "Etcétera", a: "など" },
+],
+      "Revision N7": 
+      [  
+        {"q": "Tu/Vos", "a": "あなた"},
+        {q: "Medico", "a": "いしゃ"},
+  {q: "Silla", "a": "いす"},
+  {q: "Perro", "a": "いぬ"},
+  {q: "Recepcion", "a": "うけつけ"},
+  {q: "Casa", "a": "うち"},
+  {q: "Mar", "a": "うみ"},
+  {q: "Seccion de algo", "a": "うりば"},
+  {q: "Pelicula", "a": "えいが"},
+  {q: "Cine", "a": "えいがかん"},
+  {q: "Ingles", "a": "えいご"},
+  {q: "Estacion de tren", "a": "えき"},
+  {q: "Lapiz", "a": "えんぴつ"},
+  {q: "Golosinas", "a": "おかし"},
+  {q: "Dinero", "a": "おかね"},
+  {q: "Te", "a": "おちゃ"},
+  {q: "Hombre", "a": "おとこ"},
+  {q: "Musica", "a": "おんがく"},
+  {q: "Mujer", "a": "おんな"},
+  {q: "Empresa", "a": "かいしゃ"},
+  {q: "Llaves", "a": "かぎ"},
+  {q: "Estudiante", "a": "がくせい"},
+  {q: "Paraguas", "a": "かさ"},
+  {q: "Familia", "a": "かぞく"},
+  {q: "Katakana", "a": "かたかな"},
+  {q: "Escuela", "a": "がっこう"},
+  {q: "Maleta", "a": "かばん"},
+  {q: "Papel", "a": "かみ"},
+  {q: "Estampilla", "a": "きって"},
+  {q: "Carne de Vaca", "a": "ぎゅうにく"},
+  {q: "Leche Hiragana", "a": "ぎゅうにゅう"},
+  {q: "Maestro (referido a la profesion de uno mismo)", "a": "きょうし"},
+  {q: "Aula", "a": "きょうしつ"},
+  {q: "Banco", "a": "ぎんこう"},
+  {q: "Zapato", "a": "くつ"},
+  {q: "Pais", "a": "おくに"},
+  {q: "Auto", "a": "くるま"},
+  {q: "Celular hiragana", "a": "けいたいでんわ"},
+  {q: "Parque", "a": "こうえん"},
+  {q: "Comida / Arroz", "a": "ごはん"},
+  {q: "Pescado", "a": "さかな"},
+  {q: "Alcohol", "a": "おさけ"},
+  {q: "Revista", "a": "ざっし"},
+  {q: "Trabajo", "a": "おしごと"},
+  {q: "Diccionario", "a": "じしょ"},
+  {q: "Bicicleta", "a": "じてんしゃ"},
+  {q: "Automovil", "a": "じどうしゃ"},
+  {q: "Foto", "a": "しゃしん"},
+  {q: "Comedor", "a": "しょくどう"},
+  {q: "Tren Bala", "a": "しんかんせん"},
+  {q: "Periodico", "a": "しんぶん"},
+  {q: "Sushi", "a": "すし"},
+  {q: "Profesor", "a": "せんせい"},
+  {q: "Universidad", "a": "だいがく"},
+  {q: "Cigarrillo", "a": "たばこ"},
+  {q: "Huevos", "a": "たまご"},
+  {q: "Cumpleaños", "a": "たんじょうび"},
+  {q: "Escritorio", "a": "つくえ"},
+  {q: "Mano", "a": "て"},
+  {q: "Carta", "a": "てがみ"},
+  {q: "Tren", "a": "でんしゃ"},
+  {q: "Telefono", "a": "でんわ"},
+  {q: "Numero de Telefono", "a": "ばんごう"},
+  {q: "Reloj", "a": "とけい"},
+  {q: "Biblioteca", "a": "としょかん"},
+  {q: "Amigo", "a": "ともだち"},
+  {q: "Pollo", "a": "とりにく"},
+  {q: "Nombre", "a": "なまえ"},
+  {q: "Carne", "a": "にく"},
+  {q: "Gato", "a": "ねこ"},
+  {q: "Tijeras", "a": "はさみ"},
+  {q: "Palillos", "a": "はし"},
+  {q: "Flor", "a": "はな"},
+  {q: "Noche", "a": "ばん"},
+  {q: "Avion", "a": "ひこうき"},
+  {q: "Museo de Arte", "a": "びじゅつかん"},
+  {q: "Persona", "a": "ひと"},
+  {q: "Persona (Formal)", "a": "かた"},
+  {q: "Hospital", "a": "びょういん"},
+  {q: "Hiragana", "a": "ひらがな"},
+  {q: "Mediodia / Tarde", "a": "ひる"},
+  {q: "Carne de cerdo", "a": "ぶたにく"},
+  {q: "Barco", "a": "ふね"},
+  {q: "Habitacion", "a": "へや"},
+  {q: "Yo masculino neutro", "a": "ぼく"},
+  {q: "Libro", "a": "ほん"},
+  {q: "Ciudad", "a": "まち"},
+  {q: "Agua", "a": "みず"},
+  {q: "Negocio", "a": "みせ"},
+  {q: "Todos", "a": "みなさん"},
+  {q: "Verdura", "a": "やさい"},
+  {q: "Descanso", "a": "やすみ"},
+  {q: "Montaña", "a": "やま"},
+  {q: "Oficina de correo", "a": "ゆうびんきょく"},
+  {q: "Manzana", "a": "りんご"},
+  {q: "Yo", "a": "わたし"},
+  {q: "Internet", "a": "インターネット"},
+  {q: "Ascensor", "a": "エレベーター"},
+  {q: "Ingeniero", "a": "エンジニア"},
+  {q: "Naranja", "a": "オレンジ"},
+  {q: "Camara", "a": "カメラ"},
+  {q: "Calendario", "a": "カレンダー"},
+  {q: "Clase / Curso", "a": "クラス"},
+  {q: "Torta / Pastel", "a": "ケーキ"},
+  {q: "Celular katakana", "a": "ケータイ"},
+  {q: "Cafe", "a": "コーヒー"},
+  {q: "Tienda de Conveniencia", "a": "コンビニ"},
+  {q: "Computadora", "a": "コンピューター"},
+  {q: "Futbol", "a": "サッカー"},
+  {q: "CD", "a": "シーディ"},
+  {q: "Jugo", "a": "ジュース"},
+  {q: "Supermercado", "a": "スーパー"},
+  {q: "Mercado", "a": "マーケット"},
+  {q: "Cuchara", "a": "スプーン"},
+  {q: "Taxi", "a": "タクシー"},
+  {q: "DvD", "a": "ディーブイディー"},
+  {q: "TEST", "a": "テスト"},
+  {q: "Tenis", "a": "テニス"},
+  {q: "Tienda Departamento", "a": "デパート"},
+  {q: "Television", "a": "テレビ"},
+  {q: "Baño", "a": "トイレ"},
+  {q: "Cuchillo", "a": "ナイフ"},
+  {q: "Corbata", "a": "ネクタイ"},
+  {q: "Cuaderno", "a": "ノート"},
+  {q: "Colectivo", "a": "バス"},
+  {q: "PC", "a": "パソコン"},
+  {q: "Banana", "a": "バナナ"},
+  {q: "Pan", "a": "パン"},
+  {q: "Bolso / cartera", "a": "バッグ"},
+  {q: "Cerveza", "a": "ビール"},
+  {q: "Video", "a": "ビデオ"},
+  {q: "Ping Pong", "a": "ピンポン"},
+  {q: "Tenedor", "a": "フォーク"},
+  {q: "Regalo", "a": "プレゼント"},
+  {q: "Lapicera", "a": "ボールペン"},
+  {q: "Hotel", "a": "ホテル"},
+  {q: "Leche Katakana", "a": "ミルク"},
+  {q: "E-Mail", "a": "メール"},
+  {q: "Mensaje", "a": "メッセージ"},
+  {q: "Radio", "a": "ラジオ"},
+  {q: "Restaurante", "a": "レストラン"},
+  {q: "Reporte", "a": "レポート"},
+  {q: "Lobby", "a": "ロビー"},
+  {q: "Vino", "a": "ワイン"},
+  {q: "Adj-i Azul", "a": "あおい"},
+  {q: "Adj-i Rojo", "a": "あかい"},
+  {q: "Adj-i Nuevo", "a": "あたらしい"},
+  {q: "Adj-i Caluroso", "a": "あつい"},
+  {q: "Adj-i Caliente", "a": "あつい"},
+  {q: "Adj-i Bueno", "a": "いい"},
+  {q: "Adj-i Bueno (Irregular)", "a": "よい"},
+  {q: "Adj-i Ocupado", "a": "いそがしい"},
+  {q: "Adj-i Rico / Delicioso", "a": "おいしい"},
+  {q: "Adj-i Grande", "a": "おおきい"},
+  {q: "Adj-i Interesante", "a": "おもしろい"},
+  {q: "Adj-i Negro", "a": "くろい"},
+  {q: "Adj-i Frio de clima", "a": "さむい"},
+  {q: "Adj-i Blanco", "a": "しろい"},
+  {q: "Adj-i Caro", "a": "たかい"},
+  {q: "Adj-i Alto", "a": "たかい"},
+  {q: "Adj-i Divertido", "a": "たのしい"},
+  {q: "Adj-i Pequeño", "a": "ちいさい"},
+  {q: "Adj-i Frio de tacto", "a": "つめたい"},
+  {q: "Adj-i Bajo", "a": "ひくい"},
+  {q: "Adj-i Viejo / antiguo", "a": "ふるい"},
+  {q: "Adj-i Dificil", "a": "むずかしい"},
+  {q: "Adj-i Facil", "a": "やさしい"},
+  {q: "Adj-i Barato", "a": "やすい"},
+  {q: "Adj-i Malo", "a": "わるい"},
+  {q: "Adj-na Limpio / Bello", "a": "きれい"},
+  {q: "Adj-na Alegre / Energetico / Sano", "a": "げんき"},
+  {q: "Adj-na Tranquilo / silencioso", "a": "しずか"},
+  {q: "Adj-na Amable", "a": "しんせつ"},
+  {q: "Adj-na Concurrido / Animado", "a": "にぎやか"},
+  {q: "Adj-na Estar libre de tiempo / aburrido", "a": "ひま"},
+  {q: "Adj-na Util", "a": "べんり"},
+  {q: "Adj-na Celebre / Famoso / Muy conocido", "a": "ゆうめい"},
+  {q: "Verbo Encontrarse con ...", "a": "あいます"},
+  {q: "Volvio caminando", "a": "あるいて"},
+  {q: "Verbo Ir", "a": "いきます"},
+  {q: "Verbo Terminar", "a": "おわります"},
+  {q: "Verbo Comprar", "a": "かいます"},
+  {q: "Verbo Volver", "a": "かえります"},
+  {q: "Verbo Escribir", "a": "かきます"},
+  {q: "Verbo Escuchar", "a": "ききます"},
+  {q: "Verbo Cortar", "a": "きります"},
+  {q: "Verbo Fumar", "a": "たばこをすいます"},
+  {q: "Verbo No es asi", "a": "ちがいます"},
+  {q: "Verbo Sacar fotos", "a": "しゃしんをとります"},
+  {q: "Verbo Beber", "a": "のみます"},
+  {q: "Verbo Trabajar", "a": "はたらきます"},
+  {q: "Verbo Descansar", "a": "やすみます"},
+  {q: "Verbo Leer", "a": "よみます"},
+  {q: "Entendi", "a": "わかりました"},
+  {q: "Verbo Levantarse", "a": "おきます"},
+  {q: "Verbo Comer", "a": "たべます"},
+  {q: "Verbo Ir a la cama", "a": "ねます"},
+  {q: "Verbo Ver / Mirar", "a": "みます"},
+  {q: "Verbo Hacer las compras", "a": "かいものします"},
+  {q: "Verbo Venir", "a": "きます"},
+  {q: "Verbo Pasear", "a": "さんぽします"},
+  {q: "Verbo Hacer", "a": "します"},
+  {q: "Verbo Estudiar", "a": "べんきょうします"},
+  {q: "Verbo Viajar", "a": "りょこうします"},
+  {q: "Respeto/Formalidad al inicio de un sustantivo", "a": "お"},
+  {q: "Empleado de “~”", "a": "いん"},
+  {q: "“~” Moneda japonesa", "a": "えん"},
+  {q: "1° Piso", "a": "いっかい"},
+  {q: "2° Piso", "a": "にかい"},
+  {q: "3° Piso", "a": "さんがい"},
+  {q: "4° Piso", "a": "よんかい"},
+  {q: "5° Piso", "a": "ごかい"},
+  {q: "6° Piso", "a": "ろっかい"},
+  {q: "7° Piso", "a": "ななかい"},
+  {q: "8° Piso", "a": "はっかい"},
+  {q: "Para contar pisos", "a": "かい / がい"},
+  {q: "¿Qué piso?", "a": "なんがい"},
+  {q: "“~” Idioma", "a": "ご"},
+  {q: "“~” Edad", "a": "さい"},
+  {q: "“~” Respeto a una persona", "a": "さん"},
+  {q: "“~” Nacionalidad", "a": "じん"},
+  {q: "“~” Para contar andenes", "a": "ばん"},
+  {q: "“~” Para contar paginas", "a": "ページ"},
+  {q: "“~” Indica un tipo de tienda", "a": "や"},
+  {q: "Adv No muy", "a": "あまり"},
+  {q: "Adv Siempre", "a": "いつも"},
+  {q: "Adv Juntos", "a": "いっしょに"},
+  {q: "Adv En total", "a": "ぜんぶで"},
+  {q: "Adv Muy / Mucho", "a": "とても"},
+  {q: "Adv Solo", "a": "ひとりで"},
+  {q: "Adv Una vez mas", "a": "もういちど"},
+  {q: "Esto, esta, este (objeto que tengo en la mano)", "a": "これ"},
+  {q: "Eso, esa, ese (objeto que tiene otra persona)", "a": "それ"},
+  {q: "Aquello, aquella, aquel (objeto lejano)", "a": "あれ"},
+  {q: "Este, esta +(sustantivo)", "a": "この"},
+  {q: "Ese, esa +(sustantivo)", "a": "その"},
+  {q: "Aquel, aquella +(sustantivo)", "a": "あの"},
+  {q: "Aquí, en este lugar", "a": "ここ"},
+  {q: "Ahí, en ese lugar", "a": "そこ"},
+  {q: "Allí, en aquel lugar", "a": "あそこ"},
+  {q: "Donde, en que lugar", "a": "どこ"},
+  {q: "Aquí, por aquí (forma cortez)", "a": "こちら"},
+  {q: "Ahí, por ahí (forma cortez)", "a": "そちら"},
+  {q: "Allí, por allí (forma cortez)", "a": "あちら"},
+  {q: "Donde, por donde (forma cortez)", "a": "どちら"},
+  {q: "Cuanto Cuesta?", "a": "いくら"},
+  {q: "Cuando?", "a": "いつ"},
+  {q: "Quien?", "a": "だれ"},
+  {q: "Como?", "a": "どう"},
+  {q: "Quien? (Formal)", "a": "どなた"},
+  {q: "Cual?", "a": "どれ"},
+  {q: "Que Clase de?", "a": "どんな"},
+  {q: "Que?", "a": "なん"},
+  {q: "Nada", "a": "なにも"},
+  {q: "Ningun Lugar", "a": "どこも"},
+  {q: "Y ademas (conector de oraciones)", "a": "そして"},
+  {q: "Y Luego (conector de oraciones)", "a": "それから"},
+  {q: "Muchisimas Gracias", "a": "どうもありがとうございます"},
+  {q: "No", "a": "いいえ"},
+  {q: "De nada / no hay de que", "a": "いいえどういたしまして"},
+  {q: "Gracias (Antes de comer)", "a": "いただきます"},
+  {q: "Otra forma de decir “SI”", "a": "ええ"},
+  {q: "Por favor", "a": "おねがいします"},
+  {q: "Buenos dias", "a": "おはようございます"},
+  {q: "Felicitaciones", "a": "おめでとうございます"},
+  {q: "Buenas Noches (antes de dormir)", "a": "おやすみなさい"},
+  {q: "Gracias (Despues de comer)", "a": "ごちそうさま"},
+  {q: "Lo siento / Perdon", "a": "ごめんなさい"},
+  {q: "Buenas tardes / Hola", "a": "こんにちは"},
+  {q: "Buenas noches saludo", "a": "こんばんは"},
+  {q: "Chau / Adios", "a": "さようなら"},
+  {q: "Disculpe", "a": "すみません"},
+  {q: "Mira vos 1", "a": "そうですか"},
+  {q: "Mira vos 2", "a": "そうですね"},
+  {q: "Mira vos 3", "a": "そうですよ"},
+  {q: "Bueno", "a": "じゃ"},
+  {q: "Bueno 2", "a": "では"},
+  {q: "Bueno 3", "a": "じゃあ"},
+  {q: "Aquí tiene", "a": "どうぞ"},
+  {q: "Encantado de conocerlo", "a": "どうぞよろしく"},
+  {q: "Si", "a": "はい"},
+  {q: "Otra forma de decir “Que?”", "a": "なに"},
+  {q: "Mucho gusto por 1ra vez", "a": "はじめまして"},
+  {q: "Alo? (contestar el telefono)", "a": "もしもし"},
+  {q: "Guau (Indica sorpresa)", "a": "わあ"},
+  {q: "La mañana", "a": "あさ"},
+  {q: "Pasado mañana", "a": "あさって"},
+  {q: "Mañana", "a": "あした"},
+  {q: "Ahora", "a": "いま"},
+  {q: "Antes de ayer", "a": "おととい"},
+  {q: "Mes", "a": "がつ"},
+  {q: "Ayer", "a": "きのう"},
+  {q: "Hoy", "a": "きょう"},
+  {q: "El año pasado", "a": "きょねん"},
+  {q: "Esta mañana", "a": "けさ"},
+  {q: "De la tarde (PM)", "a": "ごご"},
+  {q: "De la mañana (AM)", "a": "ごぜん"},
+  {q: "Este año", "a": "ことし"},
+  {q: "Este mes", "a": "こんげつ"},
+  {q: "Esta semana", "a": "こんしゅう"},
+  {q: "Esta noche", "a": "こんばん"},
+  {q: "“~” Indica Hora", "a": "じ"},
+  {q: "Y Media", "a": "じはん"},
+  {q: "El mes pasado", "a": "せんげつ"},
+  {q: "La semana pasada", "a": "せんしゅう"},
+  {q: "“~” Años", "a": "ねん"},
+  {q: "“~” Dias", "a": "にち"},
+  {q: "La 1", "a": "いちじ"},
+  {q: "Las 2", "a": "にじ"},
+  {q: "Las 3", "a": "さんじ"},
+  {q: "Las 4", "a": "よじ"},
+  {q: "Las 5", "a": "ごじ"},
+  {q: "Las 6", "a": "ろくじ"},
+  {q: "Las 7", "a": "しちじ"},
+  {q: "Las 8", "a": "はちじ"},
+  {q: "Las 9", "a": "くじ"},
+  {q: "Las 10", "a": "じゅうじ"},
+  {q: "Las 11", "a": "じゅういちじ"},
+  {q: "Las 12", "a": "じゅうにじ"},
+  {q: "1 Minuto", "a": "いっぷん"},
+  {q: "2 Minutos", "a": "にふん"},
+  {q: "3 Minutos", "a": "さんぷん"},
+  {q: "4 Minutos", "a": "よんぷん"},
+  {q: "5 Minutos", "a": "ごふん"},
+  {q: "6 Minutos", "a": "ろっぷん"},
+  {q: "7 Minutos", "a": "ななふん"},
+  {q: "8 Minutos", "a": "はっぷん"},
+  {q: "9 Minutos", "a": "きゅふん"},
+  {q: "10 Minutos", "a": "じっぷん"},
+  {q: "11 Minutos", "a": "じゅういっぷん"},
+  {q: "12 Minutos", "a": "じゅうにふん"},
+  {q: "Todas las mañanas", "a": "まいあさ"},
+  {q: "Todos los dias", "a": "まいにち"},
+  {q: "Todas las noches", "a": "まいばん"},
+  {q: "El mes que viene", "a": "らいげつ"},
+  {q: "La semana que viene", "a": "らいしゅう"},
+  {q: "El año que viene", "a": "らいねん"},
+  {q: "Domingo", "a": "にちようび"},
+  {q: "Lunes", "a": "げつようび"},
+  {q: "Martes", "a": "かようび"},
+  {q: "Miercoles", "a": "すいようび"},
+  {q: "Jueves", "a": "もくようび"},
+  {q: "Viernes", "a": "きんようび"},
+  {q: "Sabado", "a": "どようび"},
+  {q: "0", "a": "れい / ゼロ"},
+  {q: "Cientos (100,200,400,500,700,900)", "a": "ひゃく"},
+  {q: "300", "a": "さんびゃく"},
+  {q: "600", "a": "ろっぴゃく"},
+  {q: "800", "a": "はっぴゃく"},
+  {q: "Miles (1000,2000,4000,5000,6000,7000,9000)", "a": "せん"},
+  {q: "3000", "a": "さんぜん"},
+  {q: "8000", "a": "はっせん"},
+  {q: "Decenas de miles", "a": "まん"},
+  {q: "Enero", "a": "いちがつ"},
+  {q: "Febrero", "a": "にがつ"},
+  {q: "Marzo", "a": "さんがつ"},
+  {q: "Abril", "a": "しがつ"},
+  {q: "Mayo", "a": "ごがつ"},
+  {q: "Junio", "a": "ろくがつ"},
+  {q: "Julio", "a": "しちがつ"},
+  {q: "Agosto", "a": "はちがつ"},
+  {q: "Septiembre", "a": "くがつ"},
+  {q: "Octubre", "a": "じゅうがつ"},
+  {q: "Noviembre", "a": "じゅういちがつ"},
+  {q: "Diciembre", "a": "じゅうにがつ"},
+],
     };
+
+    // Adjetivos: se leen desde los capítulos existentes, sin repetir vocabulario.
+    // Para agregar nuevos, escribí en cualquier capítulo: { q: "Adj-na ...", a: "..." }
+    // o { q: "Adj-i ...", a: "..." }.
+    function getAdjectives() {
+      const unique = new Map();
+      Object.values(quizData).flat().forEach(item => {
+        // Ignorar entradas incompletas en lugar de romper el modo de adjetivos.
+        if (!item || typeof item.q !== 'string' || typeof item.a !== 'string') return;
+        const match = item.q.match(/^Adj-(na|i)\s+(.+)$/i);
+        if (!match) return;
+        const type = match[1].toLowerCase();
+        const meaning = match[2].trim();
+        // Algunas respuestas originales contienen dos variantes, p. ej. いい // よい.
+        item.a.split(/\s*\/\/?\s*/).map(word => word.trim()).filter(Boolean).forEach(word => {
+          const key = word + '|' + type;
+          if (!unique.has(key)) unique.set(key, { word, type, meaning });
+        });
+      });
+      return [...unique.values()];
+    }
+
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    // Lecturas estándar de 1 a 10.000. Se contemplan las irregularidades
+    // 300/600/800 y 3000/8000, además del caso especial de 10.000.
+    function numberToHiragana(number) {
+      if (!Number.isInteger(number) || number < 1 || number > 10000) {
+        throw new RangeError('El número debe estar entre 1 y 10000');
+      }
+      if (number === 10000) return 'いちまん';
+      const ones = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+      const thousands = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
+      const hundreds = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'];
+      const t = Math.floor(number / 1000);
+      const h = Math.floor(number % 1000 / 100);
+      const d = Math.floor(number % 100 / 10);
+      const u = number % 10;
+      return thousands[t] + hundreds[h] + (d ? (d === 1 ? '' : ones[d]) + 'じゅう' : '') + ones[u];
+    }
+
+    let lastNumberBatch = [];
+    function generateNumberQuestions() {
+      // No se repite ninguno dentro de la sesión ni de la sesión anterior.
+      const previous = new Set(lastNumberBatch);
+      const chosen = new Set();
+      while (chosen.size < 50) {
+        const n = 1 + Math.floor(Math.random() * 10000);
+        if (!previous.has(n)) chosen.add(n);
+      }
+      lastNumberBatch = [...chosen];
+      return lastNumberBatch.map(number => ({ q: String(number), a: numberToHiragana(number) }));
+    }
+
+    let currentMode = 'chapters';
+    let adjectiveDeck = [];
+    let adjectivePlaced = [];
+    let adjectiveIndex = 0;
+    let adjectiveMistakes = new Map();
+    let adjectiveDrag = null;
+    let adjectiveDuration = '00:00';
 
     // VARIABLES DE ESTADO
     let currentQuestions = [];
@@ -722,6 +1538,19 @@
     const menuView = document.getElementById('menu-view');
     const quizView = document.getElementById('quiz-view');
     const resultsView = document.getElementById('results-view');
+    const adjectiveView = document.getElementById('adjective-view');
+    const adjectiveResultsView = document.getElementById('adjective-results-view');
+    const adjectiveWord = document.getElementById('adjective-word');
+    const adjectiveFeedback = document.getElementById('adjective-feedback');
+    const adjectiveProgress = document.getElementById('adjective-progress');
+    const adjectiveZones = {
+      na: document.getElementById('adj-na-zone'),
+      i: document.getElementById('adj-i-zone')
+    };
+    const adjectiveChipLists = {
+      na: document.getElementById('adj-na-placed'),
+      i: document.getElementById('adj-i-placed')
+    };
 
     // ELEMENTOS DEL DOM
     const chapterTitle = document.getElementById('chapter-title');
@@ -743,31 +1572,44 @@
 
     function showMenu() {
       clearInterval(timerInterval);
+      cleanAdjectiveDrag();
+      currentMode = 'chapters';
       menuView.classList.remove('hidden');
       quizView.classList.add('hidden');
       resultsView.classList.add('hidden');
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
+      // Ocultar los tres paneles N7 al regresar al menú, incluso desde resultados.
+      ['n7-menu-view', 'n7-practice-view', 'n7-results-view'].forEach(id =>
+        document.getElementById(id).classList.add('hidden'));
+    }
+
+    function playBackgroundMusic() {
+      const music = document.getElementById('bg-music');
+      music.volume = 0.0005;
+      music.play().catch(() => {});
     }
 
     function startQuiz(chapter) {
-      const music = document.getElementById('bg-music');
-  music.volume = 0.005; 
-  music.play().catch(() => {});
-
-      const data = quizData[chapter];
+      playBackgroundMusic();
+      const data = chapter === 'Números' ? generateNumberQuestions() : quizData[chapter];
       if (!data || data.length === 0) {
         alert("Aún no se han añadido preguntas para este capítulo.");
         return;
       }
 
       // Mezclar preguntas aleatoriamente (Shuffle)
-      currentQuestions = [...data].sort(() => Math.random() - 0.5);
+      currentQuestions = chapter === 'Números' ? data : shuffle([...data]);
+      currentMode = chapter === 'Números' ? 'numbers' : 'chapters';
       currentIndex = 0;
       errors = [];
       isAnswerChecked = false;
 
-      chapterTitle.textContent = chapter;
-      
+      chapterTitle.textContent = chapter === 'Números' ? 'Números · 1 a 10.000' : chapter;
+
       menuView.classList.add('hidden');
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
       resultsView.classList.add('hidden');
       quizView.classList.remove('hidden');
 
@@ -779,11 +1621,13 @@
       clearInterval(timerInterval);
       secondsElapsed = 0;
       timerDisplay.textContent = "00:00";
+      document.getElementById('adjective-timer').textContent = "00:00";
       timerInterval = setInterval(() => {
         secondsElapsed++;
         const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
         const secs = String(secondsElapsed % 60).padStart(2, '0');
         timerDisplay.textContent = `${mins}:${secs}`;
+        document.getElementById('adjective-timer').textContent = timerDisplay.textContent;
       }, 1000);
     }
 
@@ -808,7 +1652,8 @@
     }
 
     function checkAnswer() {
-      const userAns = answerInput.value.trim().toLowerCase();
+      const rawAnswer = answerInput.value.trim();
+      const userAns = (currentMode === 'numbers' ? rawAnswer.replace(/[\s\u3000]+/g, '') : rawAnswer).toLowerCase();
       if (!userAns) return;
 
       const currentQ = currentQuestions[currentIndex];
@@ -849,6 +1694,7 @@
       resultsView.classList.remove('hidden');
 
       finalTime.textContent = `Tiempo total: ${timerDisplay.textContent}`;
+      document.getElementById('quiz-score').textContent = `Aciertos: ${currentQuestions.length - errors.length} / ${currentQuestions.length}`;
       errorList.innerHTML = '';
 
       if (errors.length === 0) {
@@ -857,14 +1703,206 @@
         errors.forEach(err => {
           const item = document.createElement('div');
           item.className = 'summary-item';
-          item.innerHTML = `
-            <div class="q-title">Pregunta: ${err.question}</div>
-            <div class="user-ans">Tu respuesta: ${err.userAnswer}</div>
-            <div class="correct-ans">Respuesta correcta: ${err.correctAnswer}</div>
-          `;
+          const question = document.createElement('div');
+          question.className = 'q-title';
+          question.textContent = `Pregunta: ${err.question}`;
+          const userAnswer = document.createElement('div');
+          userAnswer.className = 'user-ans';
+          userAnswer.textContent = `Tu respuesta: ${err.userAnswer}`;
+          const correct = document.createElement('div');
+          correct.className = 'correct-ans';
+          correct.textContent = `Respuesta correcta: ${err.correctAnswer}`;
+          item.append(question, userAnswer, correct);
           errorList.appendChild(item);
         });
       }
+    }
+
+    // === MODO ADJETIVOS ===
+    function startAdjectiveQuiz() {
+      const adjectives = getAdjectives();
+      if (!adjectives.length) {
+        alert('No se encontraron adjetivos en los capítulos.');
+        return;
+      }
+      playBackgroundMusic();
+      cleanAdjectiveDrag();
+      currentMode = 'adjectives';
+      adjectiveDeck = shuffle(adjectives);
+      adjectivePlaced = [];
+      adjectiveIndex = 0;
+      adjectiveMistakes = new Map();
+      Object.values(adjectiveChipLists).forEach(list => list.replaceChildren());
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('is-error'));
+      menuView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      resultsView.classList.add('hidden');
+      adjectiveResultsView.classList.add('hidden');
+      adjectiveView.classList.remove('hidden');
+      startTimer();
+      showAdjective();
+    }
+
+    function showAdjective() {
+      const current = adjectiveDeck[adjectiveIndex];
+      if (!current) return finishAdjectiveQuiz();
+      adjectiveWord.textContent = current.word;
+      adjectiveWord.setAttribute('aria-label', `Clasificá ${current.word}`);
+      adjectiveProgress.textContent = `Palabra: ${adjectiveIndex + 1} / ${adjectiveDeck.length}`;
+      adjectiveFeedback.textContent = '';
+      adjectiveFeedback.className = 'feedback';
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('is-error', 'drag-over'));
+    }
+
+    function placeAdjective(type) {
+      if (currentMode !== 'adjectives' || adjectiveIndex >= adjectiveDeck.length) return;
+      const current = adjectiveDeck[adjectiveIndex];
+      if (current.type !== type) {
+        const failures = adjectiveMistakes.get(current.word) || [];
+        failures.push(type);
+        adjectiveMistakes.set(current.word, failures);
+        adjectiveFeedback.textContent = 'Incorrecto. Probá en el otro cuadro.';
+        adjectiveFeedback.className = 'feedback incorrect';
+        adjectiveZones[type].classList.add('is-error');
+        return;
+      }
+      const chip = document.createElement('span');
+      chip.className = 'adj-chip';
+      chip.textContent = current.word;
+      chip.title = current.meaning;
+      adjectiveChipLists[type].appendChild(chip);
+      adjectivePlaced.push(current);
+      adjectiveIndex++;
+      adjectiveFeedback.textContent = '';
+      if (adjectiveIndex === adjectiveDeck.length) {
+        finishAdjectiveQuiz();
+      } else {
+        showAdjective();
+      }
+    }
+
+    // Las cajas también se pueden tocar o activar con Enter/Espacio.
+    Object.entries(adjectiveZones).forEach(([type, zone]) => {
+      zone.addEventListener('click', () => placeAdjective(type));
+      zone.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          placeAdjective(type);
+        }
+      });
+    });
+
+    // Pointer Events funciona con mouse, pantallas táctiles y lápiz.
+    // Capturamos el puntero para que arrastrar funcione también en PWA móviles.
+    function zoneAt(x, y) {
+      for (const [type, zone] of Object.entries(adjectiveZones)) {
+        const rect = zone.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return type;
+      }
+      return null;
+    }
+
+    function cleanAdjectiveDrag() {
+      if (adjectiveDrag && adjectiveDrag.ghost) adjectiveDrag.ghost.remove();
+      adjectiveDrag = null;
+      Object.values(adjectiveZones).forEach(zone => zone.classList.remove('drag-over'));
+    }
+
+    adjectiveWord.addEventListener('pointerdown', event => {
+      if (currentMode !== 'adjectives' || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      cleanAdjectiveDrag();
+      adjectiveDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, ghost: null };
+      adjectiveWord.setPointerCapture(event.pointerId);
+    });
+
+    adjectiveWord.addEventListener('pointermove', event => {
+      const drag = adjectiveDrag;
+      if (!drag || drag.id !== event.pointerId) return;
+      if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= 7) {
+        drag.moved = true;
+        drag.ghost = document.createElement('div');
+        drag.ghost.className = 'adjective-ghost';
+        drag.ghost.textContent = adjectiveWord.textContent;
+        document.body.appendChild(drag.ghost);
+      }
+      if (drag.moved) {
+        event.preventDefault();
+        drag.ghost.style.left = event.clientX + 'px';
+        drag.ghost.style.top = event.clientY + 'px';
+        const hit = zoneAt(event.clientX, event.clientY);
+        Object.entries(adjectiveZones).forEach(([type, zone]) => zone.classList.toggle('drag-over', hit === type));
+      }
+    });
+
+    adjectiveWord.addEventListener('pointerup', event => {
+      if (!adjectiveDrag || adjectiveDrag.id !== event.pointerId) return;
+      const wasMoved = adjectiveDrag.moved;
+      const targetType = wasMoved ? zoneAt(event.clientX, event.clientY) : null;
+      cleanAdjectiveDrag();
+      if (targetType) placeAdjective(targetType);
+    });
+    adjectiveWord.addEventListener('pointercancel', cleanAdjectiveDrag);
+
+    function finishAdjectiveQuiz() {
+      clearInterval(timerInterval);
+      cleanAdjectiveDrag();
+      adjectiveDuration = document.getElementById('adjective-timer').textContent;
+      adjectiveView.classList.add('hidden');
+      adjectiveResultsView.classList.remove('hidden');
+      const firstTry = adjectivePlaced.filter(item => !adjectiveMistakes.has(item.word));
+      const corrected = adjectivePlaced.filter(item => adjectiveMistakes.has(item.word));
+      document.getElementById('adjective-result-score').textContent =
+        `Bien al primer intento: ${firstTry.length} / ${adjectivePlaced.length} · Corregidos: ${corrected.length}`;
+      document.getElementById('adjective-result-time').textContent = `Tiempo total: ${adjectiveDuration}`;
+      const groups = document.getElementById('adjective-result-groups');
+      groups.replaceChildren();
+      const summaries = [
+        { title: `Correctos al primer intento (${firstTry.length})`, items: firstTry, mistakes: false },
+        { title: `Con intentos incorrectos (${corrected.length})`, items: corrected, mistakes: true }
+      ];
+      summaries.forEach(group => {
+        const section = document.createElement('section');
+        section.className = 'adj-summary-group';
+        const header = document.createElement('h3');
+        header.textContent = group.title;
+        section.appendChild(header);
+        const list = document.createElement('div');
+        list.className = 'adj-summary-list';
+        if (!group.items.length) {
+          const message = document.createElement('p');
+          message.textContent = group.mistakes ? 'No hubo intentos incorrectos.' : 'No hay palabras en este grupo.';
+          list.appendChild(message);
+        }
+        group.items.forEach(item => {
+          const entry = document.createElement('div');
+          entry.className = 'adj-summary-entry' + (group.mistakes ? ' needs-review' : '');
+          const word = document.createElement('strong');
+          word.textContent = `${item.word} · Adj-${item.type === 'na' ? 'な' : 'い'}`;
+          const meaning = document.createElement('small');
+          meaning.textContent = item.meaning;
+          entry.append(word, meaning);
+          if (group.mistakes) {
+            const info = document.createElement('small');
+            const misses = adjectiveMistakes.get(item.word) || [];
+            info.textContent = `Intentos incorrectos: ${misses.length} (${misses.map(type => `Adj-${type === 'na' ? 'な' : 'い'}`).join(', ')})`;
+            entry.appendChild(info);
+          }
+          list.appendChild(entry);
+        });
+        section.appendChild(list);
+        groups.appendChild(section);
+      });
+    }
+  </script>
+
+  <script src="./n7_practice_bank.js"></script>
+  <script src="./n7_practice.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
