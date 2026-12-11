@@ -1,18 +1,28 @@
 // Al cambiar el nombre de la caché, la PWA recibe la nueva versión.
-const CACHE_NAME = 'japolearn-v5-unidad10-adjetivos-20261209';
+const CACHE_NAME = 'japolearn-v20-fondos';
 
 const APP_FILES = [
   './',
   './index.html',
   './n7_practice_bank.js',
   './n7_practice.js',
+  './design.js',
+  './theory.css',
+  './theory_data.js',
+  './kana_strokes.js',
+  './kana_data.js',
+  './theory.js',
+  './quiz_keyboard.js',
   './manifest.webmanifest',
   './images/Logo.png',
-  './images/1086429.jpg',
-  './images/paisaje2.jpg',
-  './images/wp1858921.jpg',
-  './images/wp1858921.png',
-  './Cancion_1.mp3'
+  './images/Fondo%20lluvioso.png',
+  './images/Cielo%20estrellado.png',
+  './images/Noche.png',
+  './images/contemplativo.png',
+  './images/Dia%20lluvioso.png',
+  './images/Luna%201.png',
+  './images/Luna%202.png',
+  './images/Maravillosa.png'
 ];
 
 self.addEventListener('install', event => {

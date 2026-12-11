@@ -12,7 +12,10 @@
   <meta name="apple-mobile-web-app-title" content="Práctica Japonés">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./images/Logo.png">
+  <link rel="stylesheet" href="./theory.css">
   <style>
+    :root { --default-background: url("./images/Fondo%20lluvioso.png"); }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,7 +31,6 @@
       align-items: center;
       padding: 20px;
       color: #fffdfdfd;
-      background-image: url("./images/wp1858921.jpg");
       background-size: cover;
       background-position: center;
     }
@@ -140,6 +142,13 @@
     .input-answer::placeholder {
       color: rgba(255, 255, 255, 0.6);
     }
+
+    .keyboard-options { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+    .keyboard-options label { display: flex; gap: 6px; align-items: center; font-size: .9rem; }
+    .keyboard-options select { border: 1px solid #fff5; border-radius: 8px; background: #fff; color: #25213d; padding: 6px; }
+    .keyboard-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; max-height: 184px; overflow-y: auto; padding: 2px; }
+    .keyboard-keys .btn-unit, .keyboard-tools .btn-unit { padding: 6px 2px; min-height: 36px; }
+    .keyboard-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 6px 0 12px; }
 
     .feedback {
       text-align: center;
@@ -307,17 +316,75 @@
     .n7-result-scroll { max-height:55vh; overflow:auto; }
     .n7-muted { opacity:.85; font-size:.94rem; }
     @media(max-width:410px) { .n7-price-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .n7-option-grid {gap:8px;} .n7-answer {font-size:.96rem; padding:10px 5px;} .n7-question {padding:12px 8px;} }
+    .design-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .design-tabs button { flex: 1; padding: 9px 6px; }
+    .design-tabs [aria-pressed="true"] { box-shadow: inset 0 -3px currentColor; }
+    #kana-practice-menu p { margin-bottom: 1rem; }
+    #kana-practice-menu .unit-grid button:last-child { grid-column: 1 / -1; }
+    #kana-results-back { display: block; margin: 14px auto 0; }
+    #question-text[lang="ja"] { font-size: 2.5rem; }
+    #quiz-keyboard-options[hidden] { display: none; }
+    .design-preview {
+      background: var(--theme-background, var(--default-background)) center / cover;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 1;
+    }
+    .design-preview .glass-card { padding: 12px; border-radius: 14px; }
+    .design-preview h3 { text-align: center; margin-bottom: 8px; }
+    .design-preview .btn-unit { display: grid; place-items: center; text-align: center; padding: 8px 4px; cursor: default; }
+    .design-fields { display: grid; gap: 12px; margin-bottom: 20px; }
+    .design-color-row { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 4px 10px; align-items: center; }
+    .design-color-row input { cursor: pointer; }
+    .design-color-row input[type="color"] { width: 52px; height: 38px; }
+    .design-opacity { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+    .design-opacity input { flex: 1; min-width: 0; }
+    .design-opacity output { min-width: 4ch; text-align: right; }
+    .design-backgrounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 8px; margin: 10px 0; }
+    .design-backgrounds button { padding: 5px; font-size: .8rem; overflow-wrap: anywhere; }
+    .design-backgrounds img { display: block; width: 100%; height: 50px; object-fit: cover; border-radius: 7px; margin-bottom: 4px; }
+    .design-backgrounds [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+    .design-upload { display: grid; gap: 6px; margin: 16px 0; }
+    .design-upload input { width: 100%; color: inherit; }
+    #design-status { margin-top: 8px; }
+    body { background-image: var(--theme-background, var(--default-background)); color: var(--theme-text, #fffdfdfd); }
+    .theme-outer { background: var(--theme-outer, rgba(6, 0, 63, .15)); }
+    .theme-inner { background: var(--theme-inner, rgba(6, 0, 63, .15)); }
+    .btn-unit { background: var(--theme-button, rgba(255, 255, 255, .2)); }
+    .btn-unit:hover { background: var(--theme-button, rgba(255, 255, 255, .35)); }
+    .btn-top { background: var(--theme-button, rgba(255, 255, 255, .9)); }
+    .btn-top:hover { background: var(--theme-button, white); }
+    .btn-primary { background: var(--theme-button, linear-gradient(135deg, #ffb347, #ffcc33)); }
+    .btn-special { background: var(--theme-special, rgba(82, 66, 194, .6)); }
+    .btn-special:hover { background: var(--theme-special, rgba(106, 86, 221, .85)); }
+    .btn-unit, .input-answer, .n7-slot, .n7-answer { color: var(--theme-text, white); }
+    .btn-top { color: var(--theme-text, #333); }
+    .btn-primary { color: var(--theme-text, #2d3748); }
+    .adj-word, .adjective-ghost, .n7-ghost { color: var(--theme-text, #262164); }
+    .adj-chip { color: var(--theme-text, #1b3261); }
+    .n7-hint { color: var(--theme-text, #fdf3ca); }
+    .n7-answer:not(.right) { background: var(--theme-button, #ffffff28); }
+    .n7-slot:not(.correct) { background: var(--theme-button, #ffffff24); }
+    .n7-answer:not(.right):hover, .n7-answer.selected:not(.right) { background: var(--theme-button, #ffffff44); }
+    .n7-slot:not(.correct).over, .n7-slot:not(.correct).chosen { background: var(--theme-button, #ffffff55); }
   </style>
 </head>
 <body>
-  <audio id="bg-music" src="Cancion_1.mp3" loop></audio>
-
-  <div class="glass-card">
+  <div class="glass-card theme-outer">
     <h1 style="text-align: center; margin-bottom: 20px; font-size: 2rem;">Práctica Japonés</h1>
 
-   <div class="glass-card">
+   <div class="glass-card theme-inner">
     <!-- MENU PRINCIPAL -->
     <div id="menu-view">
+      <nav class="design-tabs" aria-label="Menú principal">
+        <button id="practice-tab" class="btn-unit" type="button" aria-pressed="true" aria-controls="practice-panel">Practica</button>
+        <button id="theory-tab" class="btn-unit" type="button" aria-pressed="false" aria-controls="theory-panel">Teoría</button>
+        <button id="design-tab" class="btn-unit" type="button" aria-pressed="false" aria-controls="design-panel">Diseño</button>
+      </nav>
+      <div id="practice-panel">
       <h1>Seleccionar Unidad</h1>
       <div class="unit-grid">
         <button class="btn-unit" onclick="startQuiz('Capitulo 1')">Unidad 1</button>
@@ -337,13 +404,77 @@
       <div class="unit-grid">
         <button class="btn-unit btn-special" onclick="startAdjectiveQuiz()">Adjetivos な / い</button>
         <button class="btn-unit btn-special" onclick="startQuiz('Números')">Números 1–10.000</button>
+        <button id="kana-practice-button" class="btn-unit btn-special" type="button" onclick="openKanaPractice()">Silabarios</button>
         <button class="btn-unit btn-special" onclick="openN7Menu('vocab')">Práctica de Vocabulario N7</button>
         <button class="btn-unit btn-special" onclick="openN7Menu('grammar')">Práctica Gramática N7</button>
       </div>
+      </div>
+      <section id="theory-panel" aria-label="Teoría" hidden></section>
+      <section id="design-panel" hidden>
+        <h2>Vista previa</h2>
+        <div class="design-preview">
+          <div class="glass-card theme-outer">
+            <h3>Práctica Japonés</h3>
+            <div class="glass-card theme-inner">
+              <div class="unit-grid">
+                <span class="btn-unit">Unidad 1</span>
+                <span class="btn-unit btn-special">Adjetivos な / い</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="design-fields">
+          <div class="design-color-row">
+            <label for="color-outer">Cuadro exterior</label>
+            <input id="color-outer" type="color" data-theme-color="outer" value="#06003f">
+            <label class="design-opacity">Opacidad <input type="range" aria-label="Opacidad del cuadro exterior" min="0" max="100" value="15"><output>15%</output></label>
+          </div>
+          <div class="design-color-row">
+            <label for="color-inner">Cuadro interior</label>
+            <input id="color-inner" type="color" data-theme-color="inner" value="#06003f">
+            <label class="design-opacity">Opacidad <input type="range" aria-label="Opacidad del cuadro interior" min="0" max="100" value="15"><output>15%</output></label>
+          </div>
+          <div class="design-color-row">
+            <label for="color-button">Botones</label>
+            <input id="color-button" type="color" data-theme-color="button" value="#ffffff">
+            <label class="design-opacity">Opacidad <input type="range" aria-label="Opacidad de los botones" min="0" max="100" value="20"><output>20%</output></label>
+          </div>
+          <div class="design-color-row">
+            <label for="color-special">Prácticas especiales</label>
+            <input id="color-special" type="color" data-theme-color="special" value="#5242c2">
+            <label class="design-opacity">Opacidad <input type="range" aria-label="Opacidad de los botones de prácticas especiales" min="0" max="100" value="60"><output>60%</output></label>
+          </div>
+          <div class="design-color-row">
+            <label for="color-text">Letras</label>
+            <input id="color-text" type="color" data-theme-color="text" value="#ffffff">
+            <label class="design-opacity">Opacidad <input type="range" aria-label="Opacidad de las letras" min="0" max="100" value="100"><output>100%</output></label>
+          </div>
+        </div>
+        <h3>Fondos</h3>
+        <div id="design-backgrounds" class="design-backgrounds"></div>
+        <label class="design-upload">Agregar imagen de fondo
+          <input id="design-upload" type="file" accept="image/*">
+        </label>
+        <button id="design-reset" class="btn-top" type="button">Restaurar diseño original</button>
+        <p id="design-status" role="status"></p>
+      </section>
     </div>
 
 
     <!-- SUBMENÚS: LAS ACTIVIDADES SE PRACTICAN POR SEPARADO -->
+    <section id="kana-practice-menu" class="hidden" aria-labelledby="kana-practice-title">
+      <div class="header-bar">
+        <button class="btn-top" type="button" onclick="closeKanaPractice()">Volver</button>
+      </div>
+      <h2 id="kana-practice-title" tabindex="-1">Silabarios</h2>
+      <p>Leé cada carácter o combinación y escribí su lectura en rōmaji, por ejemplo, か → ka.</p>
+      <div class="unit-grid">
+        <button class="btn-unit" type="button" onclick="startKanaQuiz('hiragana')">Hiragana</button>
+        <button class="btn-unit" type="button" onclick="startKanaQuiz('katakana')">Katakana</button>
+        <button class="btn-unit" type="button" onclick="startKanaQuiz('both')">Combinado</button>
+      </div>
+    </section>
+
     <div id="n7-menu-view" class="hidden">
       <div class="header-bar"><button class="btn-top" onclick="closeN7()">Volver</button></div>
       <h2 id="n7-menu-title">Práctica N7</h2>
@@ -393,7 +524,7 @@
     <!-- VISTA DEL QUIZ -->
     <div id="quiz-view" class="hidden">
       <div class="header-bar">
-        <button class="btn-top" onclick="showMenu()">Volver</button>
+        <button class="btn-top" onclick="leaveQuiz()">Volver</button>
         <div class="timer" id="timer">00:00</div>
       </div>
 
@@ -403,7 +534,30 @@
         Cargando pregunta...
       </div>
 
-      <input type="text" id="answer-input" class="input-answer" placeholder="Escribe tu respuesta..." autocomplete="off">
+      <div id="quiz-keyboard-options" class="keyboard-options">
+        <label>Teclado
+          <select id="quiz-keyboard-mode">
+            <option value="device">Del dispositivo</option>
+            <option value="romaji">Japonés QWERTY</option>
+            <option value="kana">Caracteres japoneses</option>
+          </select>
+        </label>
+        <label id="quiz-keyboard-script-label" class="hidden">Escritura
+          <select id="quiz-keyboard-script">
+            <option value="hiragana">Hiragana</option>
+            <option value="katakana">Katakana</option>
+          </select>
+        </label>
+      </div>
+      <input type="text" id="answer-input" class="input-answer" placeholder="Escribe tu respuesta..." aria-label="Respuesta" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div id="quiz-kana-keyboard" hidden>
+        <div id="quiz-kana-keys" class="keyboard-keys" role="group" aria-label="Caracteres japoneses"></div>
+        <div class="keyboard-tools">
+          <button type="button" class="btn-unit" data-kana-key="ー" aria-label="Vocal larga">ー</button>
+          <button type="button" class="btn-unit" data-kana-key=" " >Espacio</button>
+          <button type="button" class="btn-unit" data-kana-key="backspace">Borrar</button>
+        </div>
+      </div>
 
       <div id="feedback" class="feedback"></div>
 
@@ -461,10 +615,13 @@
       </div>
 
       <button class="btn-primary" onclick="showMenu()">Volver al Menú Principal</button>
+      <button id="kana-results-back" class="btn-top hidden" type="button" onclick="openKanaPractice()">Volver a Silabarios</button>
     </div>
 
   </div>
 
+  <script src="./quiz_keyboard.js"></script>
+  <script src="./kana_data.js"></script>
   <script>
     // BASE DE DATOS DE PREGUNTAS Y RESPUESTAS
     const quizData = {
@@ -1537,6 +1694,7 @@
     // VISTAS
     const menuView = document.getElementById('menu-view');
     const quizView = document.getElementById('quiz-view');
+    const kanaPracticeMenu = document.getElementById('kana-practice-menu');
     const resultsView = document.getElementById('results-view');
     const adjectiveView = document.getElementById('adjective-view');
     const adjectiveResultsView = document.getElementById('adjective-results-view');
@@ -1564,8 +1722,8 @@
     const errorList = document.getElementById('error-list');
 
     // ESCUCHAR TECLA ENTER
-    answerInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
+    answerInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.isComposing) {
         handleAction();
       }
     });
@@ -1574,7 +1732,9 @@
       clearInterval(timerInterval);
       cleanAdjectiveDrag();
       currentMode = 'chapters';
+      quizKeyboard.setReadingPractice(false);
       menuView.classList.remove('hidden');
+      kanaPracticeMenu.classList.add('hidden');
       quizView.classList.add('hidden');
       resultsView.classList.add('hidden');
       adjectiveView.classList.add('hidden');
@@ -1584,30 +1744,58 @@
         document.getElementById(id).classList.add('hidden'));
     }
 
-    function playBackgroundMusic() {
-      const music = document.getElementById('bg-music');
-      music.volume = 0.0005;
-      music.play().catch(() => {});
+    function openKanaPractice() {
+      showMenu();
+      menuView.classList.add('hidden');
+      kanaPracticeMenu.classList.remove('hidden');
+      document.getElementById('kana-practice-title').focus();
+    }
+
+    function closeKanaPractice() {
+      showMenu();
+      document.getElementById('kana-practice-button').focus();
+    }
+
+    function leaveQuiz() {
+      if (currentMode === 'kana') openKanaPractice();
+      else showMenu();
+    }
+
+    function startKanaQuiz(script) {
+      const titles = { hiragana: 'Hiragana', katakana: 'Katakana', both: 'Hiragana y katakana' };
+      const scripts = script === 'both' ? ['hiragana', 'katakana'] : [script];
+      const entries = [...kanaCatalog.basic, ...kanaCatalog.marked, ...kanaCatalog.combinations];
+      const questions = scripts.flatMap(mode => entries.map(([char, reading]) => ({
+        q: mode === 'katakana' ? kanaCatalog.toKatakana(char) : char,
+        a: reading
+      })));
+      launchQuiz(titles[script], questions, 'kana');
     }
 
     function startQuiz(chapter) {
-      playBackgroundMusic();
       const data = chapter === 'Números' ? generateNumberQuestions() : quizData[chapter];
       if (!data || data.length === 0) {
         alert("Aún no se han añadido preguntas para este capítulo.");
         return;
       }
 
-      // Mezclar preguntas aleatoriamente (Shuffle)
-      currentQuestions = chapter === 'Números' ? data : shuffle([...data]);
-      currentMode = chapter === 'Números' ? 'numbers' : 'chapters';
+      const numbers = chapter === 'Números';
+      launchQuiz(numbers ? 'Números · 1 a 10.000' : chapter, data, numbers ? 'numbers' : 'chapters');
+    }
+
+    function launchQuiz(title, data, mode) {
+      currentQuestions = mode === 'numbers' ? data : shuffle([...data]);
+      currentMode = mode;
       currentIndex = 0;
       errors = [];
       isAnswerChecked = false;
 
-      chapterTitle.textContent = chapter === 'Números' ? 'Números · 1 a 10.000' : chapter;
+      chapterTitle.textContent = title;
+      quizKeyboard.setReadingPractice(mode === 'kana');
+      questionText.lang = mode === 'kana' ? 'ja' : 'es';
 
       menuView.classList.add('hidden');
+      kanaPracticeMenu.classList.add('hidden');
       adjectiveView.classList.add('hidden');
       adjectiveResultsView.classList.add('hidden');
       resultsView.classList.add('hidden');
@@ -1652,7 +1840,7 @@
     }
 
     function checkAnswer() {
-      const rawAnswer = answerInput.value.trim();
+      const rawAnswer = quizKeyboard.finalize().trim();
       const userAns = (currentMode === 'numbers' ? rawAnswer.replace(/[\s\u3000]+/g, '') : rawAnswer).toLowerCase();
       if (!userAns) return;
 
@@ -1692,6 +1880,7 @@
       clearInterval(timerInterval);
       quizView.classList.add('hidden');
       resultsView.classList.remove('hidden');
+      document.getElementById('kana-results-back').classList.toggle('hidden', currentMode !== 'kana');
 
       finalTime.textContent = `Tiempo total: ${timerDisplay.textContent}`;
       document.getElementById('quiz-score').textContent = `Aciertos: ${currentQuestions.length - errors.length} / ${currentQuestions.length}`;
@@ -1725,7 +1914,6 @@
         alert('No se encontraron adjetivos en los capítulos.');
         return;
       }
-      playBackgroundMusic();
       cleanAdjectiveDrag();
       currentMode = 'adjectives';
       adjectiveDeck = shuffle(adjectives);
@@ -1897,6 +2085,10 @@
 
   <script src="./n7_practice_bank.js"></script>
   <script src="./n7_practice.js"></script>
+  <script src="./design.js"></script>
+  <script src="./theory_data.js"></script>
+  <script src="./kana_strokes.js"></script>
+  <script src="./theory.js"></script>
 
   <script>
     if ('serviceWorker' in navigator) {

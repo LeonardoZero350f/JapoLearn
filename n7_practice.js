@@ -1,5 +1,5 @@
 // Prácticas N7 — motor independiente del cuestionario por capítulos.
-// Requiere quizData, shuffle y playBackgroundMusic definidos en index.html.
+// Requiere quizData y shuffle definidos en index.html.
 (function () {
   'use strict';
 
@@ -157,7 +157,6 @@
     el('n7-title').textContent = session.spec.name;
     el('n7-subtitle').textContent = session.spec.desc;
     switchTo('n7-practice-view');
-    if (typeof playBackgroundMusic === 'function') playBackgroundMusic();
     startN7Timer();
     displayQuestion();
   }
