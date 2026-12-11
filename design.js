@@ -1,9 +1,6 @@
 (() => {
   const storageKey = 'japolearn-design';
   const backgrounds = [
-    { id: 'original', name: 'Fondo lluvioso', url: './images/Fondo%20lluvioso.png' },
-    { id: 'cielo-estrellado', name: 'Cielo estrellado', url: './images/Cielo%20estrellado.png' },
-    { id: 'noche', name: 'Noche', url: './images/Noche.png' },
     { id: 'contemplativo', name: 'Contemplativo', url: './images/contemplativo.png' },
     { id: 'dia-lluvioso', name: 'Día lluvioso', url: './images/Dia%20lluvioso.png' },
     { id: 'luna-1', name: 'Luna 1', url: './images/Luna%201.png' },

@@ -1,5 +1,5 @@
 // Al cambiar el nombre de la caché, la PWA recibe la nueva versión.
-const CACHE_NAME = 'japolearn-v20-fondos';
+const CACHE_NAME = 'japolearn-v21-fondos';
 
 const APP_FILES = [
   './',
@@ -15,9 +15,6 @@ const APP_FILES = [
   './quiz_keyboard.js',
   './manifest.webmanifest',
   './images/Logo.png',
-  './images/Fondo%20lluvioso.png',
-  './images/Cielo%20estrellado.png',
-  './images/Noche.png',
   './images/contemplativo.png',
   './images/Dia%20lluvioso.png',
   './images/Luna%201.png',
